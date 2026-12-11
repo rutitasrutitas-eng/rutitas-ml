@@ -59,7 +59,7 @@ realizó en solo lectura.
 | Registro de decisiones | D01–D18 con estado y aprobador pendiente | Gobernanza |
 | Bitácora y versiones | `memoria.md` §7 | Documentos |
 | Arquitectura base documental | `specs/000-arquitectura-base/{spec,plan,tasks}.md` | Documentos |
-| Workflow de CI creado | `.github/workflows/docs-ci.yml`; no ejecutado; valida documentación y sintaxis, sin lint ni pruebas | CI |
+| Workflow de CI ejecutado | `.github/workflows/docs-ci.yml`; **success** (run 48896426896, commit 24b7670); 11 pasos: Markdown, JSON, YAML, TOML, enlaces, espejo, sintaxis Python; sin lint/pruebas | CI |
 | Publicación aislada | Rama de revisión; `main` no existe | Git |
 
 ## Controles que no existen
@@ -114,18 +114,21 @@ Si el informe original se incorpora, esta tabla debe contrastarse y corregirse.
 (H-01, H-02). CI-01 no forma parte de los cinco hallazgos de R01 y no altera
 este resultado; es un requisito académico adicional y sigue pendiente.
 
-### CI-01 — requisito académico adicional
+### CI-01 — requisito académico adicional (cumplido)
 
 CI-01 no es uno de los cinco hallazgos históricos de R01 y no modifica el
 resultado 3/5. Es un requisito académico adicional.
 
 GitHub Actions debe ejecutarse en cada push y pull request, tanto para cambios
-documentales como de implementación. El workflow está creado en
-`.github/workflows/docs-ci.yml` y **no se ha ejecutado**; la excepción a
-`AGENTS.md` §13 fue autorizada el 2026-12-11 y se limita a ese archivo. D12
-sigue `propuesto` y decide controles adicionales, no la obligación de CI. La
-opción “ninguno” de D12 es incompatible con este requisito y debe resolverse por
-decisión humana; esta revisión no modifica D12.
+documentales como de implementación. El workflow se ejecutó con éxito en
+**run 48896426896** (commit `24b7670`, rama `review/initial-governance-2026-12-11`,
+fecha 2026-12-11). 11 pasos finalizaron correctamente: Markdown (MD001/009/010/
+022/031/032/040/047), JSON, YAML, TOML, enlaces internos, espejo constitucional,
+sintaxis Python. La excepción a `AGENTS.md` §13 fue autorizada el 2026-12-11 y se
+limita a `.github/workflows/docs-ci.yml`. D12 sigue `propuesto` y decide
+controles adicionales, no la obligación de CI. La opción “ninguno” de D12 es
+incompatible con este requisito y debe resolverse por decisión humana; esta
+revisión no modifica D12.
 
 El workflow actual valida documentación y sintaxis Python. **No ejecuta lint,
 pruebas ni evaluación de comportamiento del código.** Antes de aceptar código
@@ -143,15 +146,15 @@ deben definirse lint y pruebas (D12).
 
 **Pendiente:**
 
-1. **PR documental:** autorización humana de publicación, ejecución real de
-   `.github/workflows/docs-ci.yml` con resultado registrado y CI-01 aprobado; no
-   depende de D07.
-2. **Ratificación:** Constitución y AGENTS con acta, versión y aprobadores
+1. **Ratificación:** Constitución y AGENTS con acta, versión y aprobadores
    identificables; no se deriva del PR.
-3. **Implementación/entrenamiento:** spec aprobada y autorización humana
+2. **Implementación/entrenamiento:** spec aprobada y autorización humana
    separada; no se deriva de la ratificación.
-4. Resolver D01–D18.
-5. Elegir la alternativa del ADR 0001; se recomienda A.
-6. Definir proveedor, API y contrato de Maps; ver `docs/maps-pendiente.md`.
+3. Resolver D01–D18.
+4. Elegir la alternativa del ADR 0001; se recomienda A.
+5. Definir proveedor, API y contrato de Maps; ver `docs/maps-pendiente.md`.
+
+> **CI-01 cumplido:** run 48896426896 (commit 24b7670) success; no bloquea el
+> gate documental.
 
 > Revisión documental: 2026-12-11.2 · Motivo: auditorías R01–R05 y preparación técnica · Ver `memoria.md`.

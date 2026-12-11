@@ -77,16 +77,19 @@
 - **Propósito:** ejecutar en GitHub Actions la validación de Markdown, JSON,
   YAML, TOML, enlaces internos, espejo constitucional y sintaxis Python.
 - **Dependencias:** `.github/workflows/docs-ci.yml` creado el 2026-12-11 bajo
-  excepción a `AGENTS.md` §13; push o PR autorizado; D12 para controles
-  adicionales y versiones futuras.
+  excepción a `AGENTS.md` §13; push autorizado (commit 24b7670); D12 para
+  controles adicionales y versiones futuras.
 - **Prioridad:** alta.
-- **Entregable:** ejecución real registrada (URL del run, commit y fecha).
+- **Entregable:** ejecución real registrada — run 48896426896, commit 24b7670,
+  2026-12-11, success.
 - **Comprobación futura:** run sin fallos y hallazgos corregidos; no se declara
   verde sin ejecución.
-- **Estado:** decisión `propuesto`; ejecución `no_iniciado`; verificación
-  `no_ejecutada`; tipo `—`.
-- **Nota:** la creación del workflow está completada; solo la ejecución sigue
-  pendiente. El archivo no está rastreado todavía.
+- **Estado:** decisión `propuesto`; ejecución `implementado`; verificación
+  `aprobada`; tipo `real`.
+- **Nota:** la creación del workflow está completada y el archivo está rastreado
+  en commit 24b7670. La ejecución se completó con éxito (11 pasos). La tarea
+  queda en estado `implementado`/`aprobada` para la ejecución del CI
+  obligatorio; controles adicionales (lint, pruebas) quedan en D12.
 
 ### T-000-07 — Definir Maps
 
@@ -112,8 +115,9 @@
 
 - Cuatro ejes registrados en cada tarea.
 - Dependencias explícitas.
-- Sin código, datos ni modelos; el workflow de CI existe bajo excepción y no se
-  ha ejecutado. Sin workflows adicionales.
+- Sin código, datos ni modelos; el workflow de CI existe bajo excepción, está
+  rastreado (commit 24b7670) y se ejecutó con éxito (run 48896426896). Sin
+  workflows adicionales.
 - Sin approvals atribuidos.
 - Sin PASS declarado sin evidencia.
 

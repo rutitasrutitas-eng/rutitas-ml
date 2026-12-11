@@ -87,13 +87,14 @@ Ninguna de estas rutas se crea en esta revisión. `data/`, `models/` y
   exista código.
 - Validación de datos y leakage antes de aceptar un modelo.
 - GitHub Actions obligatorio para cambios documentales y de implementación.
-- Workflow mínimo creado, no ejecutado: Markdown, JSON, YAML, TOML, enlaces,
-  espejo constitucional y sintaxis Python.
+- Workflow mínimo **ejecutado con éxito**: Markdown, JSON, YAML, TOML, enlaces,
+  espejo constitucional y sintaxis Python (run 48896426896, commit 24b7670,
+  11 pasos, success).
 - La cobertura actual es documentación y sintaxis; **no incluye lint, pruebas ni
   comportamiento del código**. Lint y pruebas deben definirse antes de aceptar
   código (D12).
 - Creación autorizada como excepción a `AGENTS.md` §13 el 2026-12-11, limitada a
-  `.github/workflows/docs-ci.yml`; la ejecución sigue pendiente. Esta revisión no
+  `.github/workflows/docs-ci.yml`; **ejecución completada**. Esta revisión no
   autoriza workflows adicionales.
 - Controles adicionales dependen de D12.
 
@@ -102,7 +103,7 @@ Ninguna de estas rutas se crea en esta revisión. `data/`, `models/` y
 | Entorno | Uso | Estado |
 |---|---|---|
 | Local | Desarrollo y entrenamiento local | Propuesto |
-| CI | Validación automática | Creado, no ejecutado |
+| CI | Validación automática | **Ejecutado** (run 48896426896, success) |
 | Producción | Inferencia o batch | No definido; D08 y presupuesto |
 
 Sin Azure, sin servicios de pago y sin datos reales sin autorización.
@@ -134,7 +135,7 @@ Sin Azure, sin servicios de pago y sin datos reales sin autorización.
 - D08–D16 abiertas bloquean implementación funcional.
 - La falta de datos y licencia impide entrenamiento real.
 - La restricción de fase exigió una excepción para crear el workflow; fue
-  concedida el 2026-12-11 y su ejecución sigue pendiente.
+  concedida el 2026-12-11 y **se ejecutó con éxito** (run 48896426896).
 - El presupuesto $0 limita servicios gestionados y cómputo.
 - Maps sin proveedor puede afectar features y contrato de producto.
 
