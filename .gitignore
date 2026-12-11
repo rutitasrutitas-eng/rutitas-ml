@@ -1,0 +1,135 @@
+# =============================================================================
+# RUTITAS ML - .gitignore
+# Python · Machine Learning · Entornos virtuales · Secretos
+# =============================================================================
+
+# ------------------------------ Python --------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-wheel-metadata/
+
+# ------------------------- Entornos virtuales -------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# ------------------------------ Testing -------------------------------------
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+nosetests.xml
+*.cover
+
+# ------------------------------ Tipado / lint -------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+.pyre/
+
+# ------------------------------- Notebooks ----------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---------------------------- Machine Learning ------------------------------
+# Datos y artefactos generados (no versionar datasets ni pesos)
+data/*
+!data/.gitkeep
+!data/README.md
+datasets/
+models/
+model_artifacts/
+artifacts/
+checkpoints/
+runs/
+mlruns/
+wandb/
+lightning_logs/
+.cache/
+.huggingface/
+.tensorboard/
+logs/
+*.log
+
+# Formatos binarios de modelos y arrays
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.keras
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.parquet
+*.feather
+
+# ------------------------------ Secretos ------------------------------------
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+*.env
+.secrets/
+secrets/
+credentials.json
+client_secrets.json
+service-account.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# -------------------------------- IDE / OS ----------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------- Misceláneo ---------------------------------
+*.tmp
+*.bak
+*.orig
+.cache/

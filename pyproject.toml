@@ -1,0 +1,36 @@
+[project]
+name = "rutitas-ml"
+version = "0.1.0"
+description = "Componente de machine learning del proyecto RUTITAS"
+readme = "README.md"
+requires-python = ">=3.13.14,<3.14"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/rutitasrutitas-eng/rutitas-ml"
+
+# El paquete instalable (src/) se habilitará en la Fase 2, cuando exista código
+# aprobado por especificación. Hasta entonces uv no debe construir el proyecto.
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]

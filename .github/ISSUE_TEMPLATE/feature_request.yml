@@ -1,0 +1,42 @@
+name: Propuesta de funcionalidad
+description: Propón una mejora o nueva capacidad para el componente ML
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema u oportunidad
+      description: ¿Qué necesidad resuelve esta propuesta?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: Describe la solución esperada y su criterio de aceptación.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Opciones evaluadas y por qué se descartaron.
+    validations:
+      required: false
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto técnico
+      description: Datos, seguridad, privacidad, rendimiento o integración con el Backend.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmaciones
+    attributes:
+      label: Confirmaciones
+      options:
+        - label: La propuesta no incluye secretos ni datos personales.
+          required: true
+        - label: Entiendo que requiere una especificación SDD antes de implementarse.
+          required: true

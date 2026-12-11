@@ -1,0 +1,30 @@
+# Normalización de finales de línea
+* text=auto eol=lf
+
+# Código y documentación
+*.py text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+*.ipynb text eol=lf
+*.ps1 text eol=crlf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.pkl binary
+*.joblib binary
+*.npy binary
+*.npz binary
+*.onnx binary
+*.pt binary
+*.pth binary
+*.safetensors binary
+*.parquet binary
+*.h5 binary

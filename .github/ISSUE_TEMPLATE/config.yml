@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/rutitasrutitas-eng/rutitas-ml/security/advisories/new
+    about: Usa el canal privado. No publiques detalles de explotación en un issue.
