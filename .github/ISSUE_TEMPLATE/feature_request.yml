@@ -38,5 +38,5 @@ body:
       options:
         - label: La propuesta no incluye secretos ni datos personales.
           required: true
-        - label: Entiendo que requiere una especificación SDD antes de implementarse.
+        - label: Entiendo que requiere una especificación SDD aprobada y autorización humana antes de implementarse.
           required: true

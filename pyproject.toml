@@ -3,6 +3,8 @@ name = "rutitas-ml"
 version = "0.1.0"
 description = "Componente de machine learning del proyecto RUTITAS"
 readme = "README.md"
+# Objetivo declarado; la compatibilidad con las librerías candidatas sigue
+# pendiente de validación (D15). No implica un entorno verificado.
 requires-python = ">=3.13.14,<3.14"
 dependencies = []
 

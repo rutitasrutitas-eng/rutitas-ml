@@ -35,6 +35,8 @@ env/
 ENV/
 env.bak/
 venv.bak/
+# `.python-version` es local y no se versiona; el objetivo de Python se
+# declara en pyproject.toml (D15 pendiente de validación).
 .python-version
 
 # ------------------------------ Testing -------------------------------------

@@ -1,0 +1,222 @@
+name: Validación documental y de código
+
+# Requisito académico: se ejecuta en cada push y pull request, tanto para
+# cambios documentales como de implementación. Sin filtros `paths`.
+#
+# Creado el 2026-12-11 bajo excepción expresa a AGENTS.md §13 (Fase 2.2),
+# autorizada por instrucción humana. La excepción no modifica AGENTS.md.
+#
+# Alcance actual: validación documental, enlaces, espejo constitucional y
+# sintaxis Python. No ejecuta lint, pruebas ni evaluación de comportamiento;
+# esos controles se definen en D12 antes de aceptar código.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Documentación, sintaxis y enlaces
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Python 3.13.14
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.14"
+
+      - name: Node 24.18.1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.18.1"
+
+      - name: Instalar PyYAML fijado
+        run: python -m pip install --disable-pip-version-check "PyYAML==6.0.3"
+
+      - name: Validar JSON, YAML y TOML
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import subprocess
+          import tomllib
+          from pathlib import Path
+
+          import yaml
+
+          tracked = subprocess.run(
+              ["git", "ls-files"], capture_output=True, text=True, check=True
+          ).stdout.split()
+
+          errors = []
+          counts = {"json": 0, "yaml": 0, "toml": 0}
+          for name in tracked:
+              raw = Path(name).read_bytes()
+              if name.endswith(".json"):
+                  try:
+                      json.loads(raw.decode("utf-8"))
+                      counts["json"] += 1
+                  except Exception as exc:
+                      errors.append(f"{name}: JSON inválido: {exc}")
+              elif name.endswith((".yml", ".yaml")):
+                  try:
+                      list(yaml.safe_load_all(raw.decode("utf-8")))
+                      counts["yaml"] += 1
+                  except Exception as exc:
+                      errors.append(f"{name}: YAML inválido: {exc}")
+              elif name.endswith(".toml"):
+                  try:
+                      tomllib.loads(raw.decode("utf-8"))
+                      counts["toml"] += 1
+                  except Exception as exc:
+                      errors.append(f"{name}: TOML inválido: {exc}")
+
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print(f"JSON {counts['json']}, YAML {counts['yaml']}, TOML {counts['toml']}: OK")
+          PY
+
+      - name: Validar codificación UTF-8 sin BOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          tracked = subprocess.run(
+              ["git", "ls-files"], capture_output=True, text=True, check=True
+          ).stdout.split()
+
+          errors = []
+          checked = 0
+          for name in tracked:
+              if not name.endswith((".md", ".json", ".yml", ".yaml", ".toml")):
+                  continue
+              raw = Path(name).read_bytes()
+              checked += 1
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  errors.append(f"{name}: BOM UTF-8")
+              try:
+                  raw.decode("utf-8")
+              except UnicodeDecodeError as exc:
+                  errors.append(f"{name}: no es UTF-8: {exc}")
+
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print(f"UTF-8 sin BOM: OK ({checked} archivos)")
+          PY
+
+      - name: Validar Markdown
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/markdownlint-cli2.jsonc" <<'JSON'
+          {
+            "config": {
+              "default": false,
+              "MD001": true,
+              "MD009": { "br_spaces": 2 },
+              "MD010": true,
+              "MD022": true,
+              "MD031": true,
+              "MD032": true,
+              "MD040": true,
+              "MD047": true
+            }
+          }
+          JSON
+          npx --yes markdownlint-cli2@0.24.2 \
+            --config "$RUNNER_TEMP/markdownlint-cli2.jsonc" \
+            "**/*.md"
+
+      - name: Validar enlaces internos
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          tracked = subprocess.run(
+              ["git", "ls-files", "*.md"], capture_output=True, text=True, check=True
+          ).stdout.split()
+
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+          errors = []
+
+          for name in tracked:
+              md = root / name
+              text = md.read_text(encoding="utf-8", errors="replace")
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              for raw in link_re.findall(text):
+                  target = raw.strip()
+                  if target.startswith("<") and target.endswith(">"):
+                      target = target[1:-1]
+                  if not target or target.startswith(
+                      ("http://", "https://", "mailto:", "#")
+                  ):
+                      continue
+                  path_part = target.split("#", 1)[0]
+                  if not path_part:
+                      continue
+                  if not (md.parent / path_part).resolve().exists():
+                      errors.append(f"{name}: enlace roto -> {target}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Enlaces internos OK ({len(tracked)} Markdown; anclas no verificadas)")
+          PY
+
+      - name: Verificar espejo de la Constitución
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          def digest(path):
+              return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+          canon = digest(".specify/memory/constitution.md")
+          mirror = digest("constitution.md")
+          if canon != mirror:
+              raise SystemExit(
+                  "El espejo constitution.md no es byte-idéntico: "
+                  f"{canon} != {mirror}"
+              )
+          print(f"Espejo constitucional OK: {canon.upper()}")
+          PY
+
+      - name: Sintaxis Python (si existe código)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git ls-files '*.py')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "Sin archivos .py rastreados"
+          else
+            python -m py_compile "${files[@]}"
+            echo "Python OK (${#files[@]} archivos)"
+          fi

@@ -20,6 +20,8 @@
 ## Checklist
 
 - [ ] Especificación aprobada o justificación de que no aplica.
+- [ ] Autorización humana de implementación registrada, cuando aplique.
+- [ ] Cuatro estados registrados (decisión, ejecución, verificación, tipo).
 - [ ] Pruebas añadidas o actualizadas.
 - [ ] Documentación actualizada.
 - [ ] Sin secretos, credenciales ni datos personales.

@@ -25,6 +25,51 @@ Todas estas decisiones siguen **sin aprobación humana**. No impiden preparar la
 
 Ninguna fila está aprobada. Los IDs D01–D18 se conservan del informe de Fase 2.1; la recomendación es no vinculante y `PENDIENTE_DE_DESIGNAR` no identifica personas por inferencia.
 
+## Propuesta de endurecimiento de permisos (no aprobada)
+
+Vinculada a D07. **No aplicada y no aprobada.** Se propone que, cuando D07 se
+resuelva, `opencode.json` deniegue en `bash` las operaciones de publicación y
+reescritura de historia (`git commit`, `git push`, `git tag`, `gh pr`,
+`gh release`), mantenga `external_directory: deny` y `plan` en solo lectura, y
+defina a los revisores como subagentes con `edit`, `bash`,
+`external_directory`, `webfetch`, `websearch` y `task` en `deny`. El detalle
+está en `AGENTS.md` §10.2–10.3. Mientras D07 siga abierta, se aplica la
+restricción de fase de `AGENTS.md` §13.
+
+## Observaciones de la revisión `.2` (no cambian ninguna decisión)
+
+- **D12:** el requisito académico exige GitHub Actions en cada push y pull
+  request, tanto para cambios documentales como de implementación. La opción
+  «ninguno» queda incompatibilizada con ese requisito. D12 sigue `propuesto` y
+  debe elegir al menos el CI obligatorio; los controles adicionales (Gitleaks,
+  pytest, ruff, mypy, pip-audit y SBOM) siguen sujetos a decisión humana. La
+  obligación de CI no se difiere a D12. La cobertura actual del workflow es
+  documentación y sintaxis; **no incluye lint ni pruebas**, que deben definirse
+  antes de aceptar código.
+- **Maps:** no forma parte de D01–D18. Se registra como pendiente en
+  `docs/maps-pendiente.md`; crear un ID nuevo requiere decisión humana y no se
+  hace por inferencia.
+- **D07:** la propuesta de endurecimiento sigue sin aplicar. La autorización
+  humana de publicación es un acto separado y no se deriva de D07.
+
+## Excepción registrada a `AGENTS.md` §13 (2026-12-11)
+
+Esta excepción no es una decisión D01–D18 y no altera sus estados.
+
+- **Regla:** restricción de la Fase 2.2 que impide crear workflows, código,
+  modelos, datasets, pipelines, agentes, skills, `LICENSE` y dependencias.
+- **Alcance:** únicamente `.github/workflows/docs-ci.yml`.
+- **Fecha:** 2026-12-11.
+- **Autorización:** instrucción humana expresa de la persona responsable del
+  proyecto; no se consigna nombre en el repositorio.
+- **Estado:** concedida. El archivo existe, no está rastreado y **no se ha
+  ejecutado**.
+- **Límites:** no modifica `AGENTS.md` ni D01–D18; no autoriza workflows
+  adicionales, código, datos, modelos, Azure, publicación, commit, push, PR,
+  merge ni tag.
+- **Revisión:** al ejecutar el workflow o al cambiar de fase, revisar si la
+  excepción sigue vigente y registrarlo en `memoria.md`.
+
 ## Criterios de cierre
 
 Una decisión pasa a `aprobado` sólo con: pregunta resuelta, opción elegida, fuente/autoridad identificable, fecha, aprobador humano, consecuencias aceptadas y evidencia registrada. El cambio se anota en `memoria.md` y, si afecta principios, en la Constitución y su espejo.
@@ -34,3 +79,5 @@ Una decisión pasa a `aprobado` sólo con: pregunta resuelta, opción elegida, f
 - Las constituciones de Móvil y Backend siguen `PENDIENTE_RATIFICACION`; no son autoridad para ML.
 - El contrato `openapi-recommendations-ml04-lab.yaml` del Backend es de laboratorio y no de producto.
 - La duplicidad `Shaggy1789/RutitasBackend` no es el Backend oficial.
+
+> Revisión documental: 2026-12-11.2 · Motivo: auditorías R01–R05 y preparación técnica · Estado: sin aprobación · Ver `memoria.md`.
