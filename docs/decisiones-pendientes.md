@@ -63,7 +63,7 @@ Esta excepción no es una decisión D01–D18 y no altera sus estados.
 - **Autorización:** instrucción humana expresa de la persona responsable del
   proyecto; no se consigna nombre en el repositorio.
 - **Estado:** concedida. El archivo existe, **está rastreado en commit 24b7670**
-  y **se ejecutó con éxito** (run 48896426896, 11 pasos, success).
+  y **se ejecutó con éxito** (run 48896426896 en 24b7670; run 48900311452 en ca7cc30, 11 pasos, success).
 - **Límites:** no modifica `AGENTS.md` ni D01–D18; no autoriza workflows
   adicionales, código, datos, modelos, Azure, publicación, commit, push, PR,
   merge ni tag.
