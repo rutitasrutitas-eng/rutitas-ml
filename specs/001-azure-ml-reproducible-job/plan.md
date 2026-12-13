@@ -5,7 +5,7 @@
 - **Verificación:** `no_ejecutada`
 - **Tipo:** `—`
 - **Fecha:** 2026-12-13
-- **Revisión documental:** `2026-12-13.1`
+- **Revisión documental:** `2026-12-13.2`
 
 > Plan de implementación para el Azure ML Command Job reproducible. La
 > arquitectura base (`specs/000-arquitectura-base/`) y la inferencia standalone
