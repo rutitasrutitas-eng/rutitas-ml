@@ -131,6 +131,7 @@ El job debe verificar:
 ### 6.6 Métricas y dependencias
 
 El cálculo de métricas (AUC, accuracy, Brier, LogLoss) requiere `scikit-learn`, que **no está disponible en las dependencias mínimas de inferencia** (solo `numpy` y `click` en `dependencies` del `pyproject.toml`). Opciones:
+
 - Instalar `scikit-learn` en el job (añade ~50 MB, tiempo extra)
 - Calcular métricas fuera del job (post-procesamiento)
 - Añadir extra `[training]` o `[metrics]` al `pyproject.toml` (D13/D15 pendientes)
