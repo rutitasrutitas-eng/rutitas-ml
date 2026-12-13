@@ -1,10 +1,10 @@
 # Memoria de trabajo — Rutitas ML
 
-**Estado:** Fase 2.2 — núcleo de gobernanza. Constitución y AGENTS **propuestos, no ratificados**. CI obligatorio: workflow **ejecutado con éxito** (run 48900311452, commit ca7cc30).
+**Estado:** Fase 2.2 — núcleo de gobernanza + pipeline experimental implementado. Constitución y AGENTS **propuestos, no ratificados**. CI obligatorio: workflow **ejecutado con éxito** (runs 48896426896, 48900311452, 49045103436).
 
-**Fecha de esta revisión:** 2026-12-11 · **Revisión documental:** `2026-12-11.2`
+**Fecha de esta revisión:** 2026-12-13 · **Revisión documental:** `2026-12-13.1`
 
-**Rama:** `review/initial-governance-2026-12-11` · **HEAD:** `ca7cc3017e4561ced8a3281a9914e84ce2e8c9d0`
+**Rama:** `feature/ml-pipeline-artifact-fix` · **HEAD:** `77bae1a83eb93b49f32091cc31a12187c6c549ce`
 
 **Alcance:** componente ML únicamente. No rige Móvil ni Backend.
 
@@ -28,6 +28,9 @@
 | 2026-12-11 | CI obligatorio creado; ejecución pendiente | Excepción a §13 limitada a `docs-ci.yml` |
 | 2026-12-11 | Corrección de `.2` tras revisión independiente | Working tree, sin commit |
 | 2026-12-11 | Publicación commit `24b7670` y ejecución CI | Push a rama de revisión; run 48896426896 success |
+| 2026-12-12 | Implementación experimental pipeline ML | Working tree, commit `9b1a895` + `77bae1a` |
+| 2026-12-12 | PR #2 creado: pipeline experimental a main | Draft, CI success (run 49045103436) |
+| 2026-12-13 | Corrección documental 2026-12-13.1 | Working tree, sin commit |
 
 ## 2. Antecedente: Fase 1.9 — scaffolding
 
@@ -185,6 +188,125 @@
   validado localmente (YAML y scripts) y **no se ejecutó**.
 - No se creó código, dataset, modelo, pipeline, servicio, agente, skill ni
   `LICENSE`; no se consumió Azure.
+
+
+
+## 5.3 Implementación experimental del pipeline ML (2026-12-12)
+
+> Trabajo autorizado técnicamente; no ratifica la Constitución ni aprueba D01–D18.
+
+### Commits de implementación
+
+| Commit | Fecha | Descripción | Archivos | Líneas |
+|---|---|---|---|---|
+| 9b1a895 | 2026-12-12 | feat(ml): add experimental route recommendation pipeline | 31 | +4203 |
+| 77bae1a | 2026-12-12 | fix(md): tests/README.md formatting | 1 | +1/-1 |
+
+Rama: feature/ml-pipeline-artifact-fix (base main en 24b7670). Rama limpia, actualizada con origen.
+
+### Componentes implementados
+
+- src/rutitas_ml/data/generator.py — generación de dataset sintético reproducible (seeds fijas)
+- src/rutitas_ml/features/engineering.py — ingeniería de features (5 features numéricas)
+- src/rutitas_ml/training/trainer.py — entrenamiento regresión logística binaria (L2, lbfgs)
+- src/rutitas_ml/evaluation/evaluator.py — evaluación con baseline heurístico, análisis de leakage
+- src/rutitas_ml/inference/predictor.py — predictor serializable (JSON), equivalencia verificada
+- src/rutitas_ml/registry/model_registry.py — registro local YAML con checksums
+- src/rutitas_ml/common/ — hashes, logging, scaling
+- tests/ — 90 pruebas unitarias e integración (pasan)
+- reproduce.py — script de reproducción completa determinista
+- requirements.txt, pyproject.toml (package=true, src layout)
+
+### Métricas reproducibles (reproduce.py --epochs 100 --samples 500)
+
+| Métrica | Valor |
+|---|---|
+| Train AUC | 0.5694 |
+| Test AUC | 0.5620 |
+| Heuristic Train AUC | 0.5453 |
+| Heuristic Test AUC | 0.5921 |
+| AUC Difference (model - heuristic) | -0.0301 |
+| Dataset hash (content) | 5bd7823d2dbbdff6f773bc9a35d54ea18b99648bcaaa02e82f365848c1cc3a94 |
+| Model hash (fingerprint) | e7b2a3282707a5db1b3c1bac6dbec25eb4099f4a67efdb4f33c4835b4c18ff96 |
+| Model version | synthetic-logreg-v1 |
+
+Interpretación: el modelo experimental **no supera** al baseline heurístico (Δ = -0.0301).
+Esto es consistente con un modelo simple sobre datos sintéticos sin optimización de hiperparámetros.
+
+### Artefactos generados (no versionados, .gitignore)
+
+- output/data/dataset.parquet + generation_metadata.json
+- output/artifacts/model.json, training_metadata.json, evaluation.json, checksums.json
+- output/artifacts/dataset_hash.txt, model_hash.txt (file SHA-256)
+- Checksums distinguen: fileSha256 (bytes en disco), contentSha256 (CSV canónico), fingerprintSha256 (JSON canónico del modelo)
+
+### Limitaciones metodológicas registradas
+
+1. Dataset 100% sintético; sin datos reales, sin data card, sin licencia (D09 abierta)
+2. Modelo: regresión logística binaria simple; sin búsqueda de algoritmo, features, métricas ni umbrales (D10 abierta)
+3. Sin contrato ML–Backend de producto; ML-04 es solo laboratorio (D08 abierta)
+4. Registro YAML con checksum usado experimentalmente; sin decisión D11/D16
+5. Azure ML: tracking URI configurada (westus); sin Compute Instances, Clusters, Endpoints, Jobs (D15)
+6. CI valida documentación y sintaxis; no lint (ruff), pruebas (pytest), tipado (mypy), auditoría deps (pip-audit) — D12 abierta
+7. 90 pruebas pasan pero validan equivalencia artefacto/pipeline y propiedades, no calidad de modelo
+8. Reproducibilidad: seeds fijas (data_seed=20261202, split_seed=1809, random_state=42); entorno no fijado (sin uv.lock, D13)
+
+### Validaciones ejecutadas
+
+- python -m pytest tests/ -q → 90 passed, 11 warnings (datetime.utcnow deprecation)
+- python reproduce.py --output-dir output --epochs 100 --samples 500 → reproducción exitosa, métricas confirmadas
+- Espejo constitucional byte-idéntico: SHA-256 34A32D0F29BED08EEF5F3093E5F6A0AA468DC3308AD81961CD968E2435C48D85
+- CI runs 48896426896 (24b7670) y 48900311452 (ca7cc30): 11 pasos, success
+
+### Decisiones afectadas (estado no cambia: todas propuesto)
+
+- D08: contrato ML–Backend — sin definición; integración runtime inexistente
+- D09: datos y PII — dataset sintético sin licencia ni data card
+- D10: modelo, features, métricas, baseline — baseline heurístico definido experimentalmente; sin spec funcional aprobada
+- D11/D16: registro y almacenamiento — YAML+checksum experimental; sin ADR
+- D12: controles CI — workflow docs-ci.yml ejecutado; controles adicionales pendientes
+- D13: uv.lock y layout src — layout src implementado (package=true); uv.lock no existe
+- D15: Python 3.13.14 compatibilidad — usado en CI y local; matriz no validada exhaustivamente
+
+No se modifican Constitución, AGENTS.md, opencode.json ni estados de D01–D18.
+La implementación es evidencia técnica experimental; no constituye aprobación.
+
+## 5.4 Corrección documental 2026-12-13.1
+
+> Trabajo de actualización documental; no modifica código, decisiones ni gobernanza.
+
+### Cambios en la rama `feature/ml-pipeline-artifact-fix`
+
+- PR #2 creado: `feat(ml): initial experimental route recommendation pipeline` (Draft)
+  - URL: https://github.com/rutitasrutitas-eng/rutitas-ml/pull/2
+  - Base: `main` (24b7670) ← Head: `feature/ml-pipeline-artifact-fix` (77bae1a)
+  - CI: `Validación documental y de código` — **PASS** (run 49045103436, markdownlint + enlaces)
+- Archivos de arquitectura base corregidos: `spec.md` y `tasks.md` (estados `propuesto` / `no_iniciado` / `no_ejecutada`)
+- `README.md`, `CHANGELOG.md`, `docs/index.md` ya consistentes con estado experimental
+- `docs/decisiones-pendientes.md` sin cambios: D01–D18 siguen `propuesto`
+- Constitución y AGENTS.md sin cambios: `PENDIENTE_RATIFICACION`
+
+### Validaciones ejecutadas en 2026-12-13
+
+| Validación | Resultado |
+|---|---|
+| `python -m pytest tests/ -q` | 90 passed, 11 warnings |
+| `python reproduce.py --output-dir output --epochs 100 --samples 500` | Reproducción exitosa; métricas confirmadas |
+| `git diff --check` | Limpio |
+| `git status --porcelain -uall` | Solo archivos documentales modificados |
+
+### Decisiones afectadas (estado no cambia: todas `propuesto`)
+
+- D08: contrato ML–Backend — integración runtime inexistente; solo contrato de inferencia serializable
+- D09: datos y PII — dataset sintético sin data card ni licencia
+- D10: modelo, features, métricas, baseline — evidence experimental, sin spec funcional aprobada
+- D11/D16: registro y almacenamiento — YAML+checksum experimental, sin ADR
+- D12: controles CI — workflow docs-ci.yml ejecutado 3× success; controles adicionales pendientes
+- D13: uv.lock y layout src — layout src implementado (package=true); uv.lock no existe
+- D15: Python 3.13.14 — usado en CI y local; matriz no validada exhaustivamente
+
+No se modifican Constitución, AGENTS.md, opencode.json ni estados de D01–D18.
+La implementación es evidencia técnica experimental; no constituye aprobación.
 
 ## 6. Auditorías R01–R05 y hallazgos consolidados H-01–H-05 (2026-12-11)
 

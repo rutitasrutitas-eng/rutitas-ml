@@ -1,15 +1,16 @@
 # 000 — Arquitectura base del componente ML
 
 - **Decisión:** `propuesto`
-- **Ejecución:** `no_iniciado`
+- **Ejecución:** `no_iniciado` (layout y pipeline experimental existen en working tree, pero la arquitectura base no está aprobada)
 - **Verificación:** `no_ejecutada`
 - **Tipo:** `—`
 - **Fecha:** 2026-12-11
-- **Revisión documental:** `2026-12-11.2`
+- **Revisión documental:** `2026-12-12.1`
 
-> Documento conceptual. No autoriza implementación, entrenamiento, datos reales,
-> despliegue ni consumo de Azure. No selecciona algoritmo, proveedor de mapas ni
-> contrato de producto.
+> Documento conceptual. La arquitectura base se propuso y su layout se implementó
+> experimentalmente (commits 9b1a895 + 77bae1a). No autoriza entrenamiento con datos
+> reales, despliegue ni consumo de Azure. No selecciona algoritmo, proveedor de mapas
+> ni contrato de producto. Decisiones D08–D18 siguen propuestas.
 
 ## 1. Problema y contexto
 
@@ -130,8 +131,17 @@ contrato de producto.
 
 ## 8. Datos, métricas y baseline
 
-No hay dataset, baseline, métrica ni umbral aprobados. D09 y D10 siguen
-abiertas. Esta spec no declara resultados ni calidad de modelo.
+**Evidencia experimental (no aprobada):**
+
+- Dataset sintético generado por src/rutitas_ml/data/generator.py (seed 20261202)
+- Modelo: regresión logística binaria (L2, C=500, solver=lbfgs, max_iter=1000)
+- Baseline heurístico: 5 features numéricas, regla de decisión simple
+- Métricas reproducibles: Test AUC 0.5620 | Heuristic AUC 0.5921 | Δ = -0.0301
+- Split por escenario (train_ratio=0.8, split_seed=1809); sin leakage detectado
+
+No hay dataset, baseline, métrica ni umbral **aprobados**. D09 y D10 siguen
+abiertas. Esta spec no declara resultados ni calidad de modelo **aprobados**.
+La evidencia experimental sirve para validar la arquitectura, no para liberación.
 
 ## 9. Criterios de aceptación documentales
 
@@ -160,4 +170,4 @@ abiertas. Esta spec no declara resultados ni calidad de modelo.
 
 `propuesto`. No hay aprobación humana verificable. No autoriza implementación.
 
-> Revisión documental: 2026-12-11.2 · Motivo: arquitectura base y corrección tras revisión independiente · Estado: `propuesto` · Ver `memoria.md`.
+> Revisión documental: 2026-12-12.1 · Motivo: arquitectura base y corrección tras revisión independiente · Estado: `propuesto` · Ver `memoria.md`.
