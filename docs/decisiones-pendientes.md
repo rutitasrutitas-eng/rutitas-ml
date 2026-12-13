@@ -70,6 +70,20 @@ Esta excepción no es una decisión D01–D18 y no altera sus estados.
 - **Revisión:** al ejecutar el workflow o al cambiar de fase, revisar si la
   excepción sigue vigente y registrarlo en `memoria.md`.
 
+
+
+## Observaciones de la revisión 2026-12-12.1 (no cambian ninguna decisión)
+
+- D08 (contrato ML-Backend): existe pipeline experimental con contrato de inferencia serializable (JSON) y predictor cargable, pero no hay contrato de producto aprobado. El laboratorio ML-04 del Backend sigue siendo solo referencia tecnica. La integracion runtime ML-Backend no existe. D08 sigue propuesto.
+- D09 (datos y PII): el pipeline experimental usa dataset 100% sintetico generado por src/rutitas_ml/data/generator.py (seed 20261202). No hay data card, licencia, ni clasificacion de PII reales. D09 sigue propuesto.
+- D10 (modelo, features, metricas, baseline): evidencia experimental: regresion logistica binaria (L2, C=500, lbfgs), 5 features numericas, baseline heuristico, Test AUC 0.5620, Heuristic AUC 0.5921, Delta = -0.0301. No hay spec funcional aprobada ni umbrales. D10 sigue propuesto.
+- D11/D16 (registro y almacenamiento): registro YAML con checksums implementado experimentalmente (src/rutitas_ml/registry/model_registry.py, checksums.json distingue fileSha256/contentSha256/fingerprintSha256). Sin ADR ni decision aprobada. D11/D16 siguen propuesto.
+- D12 (controles CI): workflow docs-ci.yml ejecutado con exito (2 runs, 11 pasos, success). Valida documentacion y sintaxis. No ejecuta lint (ruff), pruebas (pytest), tipado (mypy), auditoria deps (pip-audit), SBOM. Controles adicionales pendientes de decision humana. D12 sigue propuesto.
+- D13 (uv.lock y layout src): layout src/ implementado experimentalmente (package=true en pyproject.toml). uv.lock no existe. Entorno no fijado reproducible. D13 sigue propuesto.
+- D15 (Python 3.13.14 compatibilidad): usado en CI (ubuntu-latest) y local. Matriz de compatibilidad no validada exhaustivamente con todas las dependencias candidatas. D15 sigue propuesto.
+
+Nota: todas las decisiones D01-D18 mantienen estado propuesto y aprobador PENDIENTE_DE_DESIGNAR. La implementacion experimental es evidencia tecnica; no constituye aprobacion ni ratificacion.
+
 ## Criterios de cierre
 
 Una decisión pasa a `aprobado` sólo con: pregunta resuelta, opción elegida, fuente/autoridad identificable, fecha, aprobador humano, consecuencias aceptadas y evidencia registrada. El cambio se anota en `memoria.md` y, si afecta principios, en la Constitución y su espejo.

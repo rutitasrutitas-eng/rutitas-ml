@@ -7,8 +7,10 @@
 - **Fecha:** 2026-12-11
 - **Revisión documental:** `2026-12-11.2`
 
-> Plan conceptual. No crea directorios, código, dependencias, modelos ni
-> workflows. Las rutas son propuestas hasta que exista autorización.
+> Plan conceptual. El layout propuesto se implementó experimentalmente en
+> src/rutitas_ml/ (commits 9b1a895 + 77bae1a). No autoriza entrenamiento con
+> datos reales, despliegue ni consumo de Azure. Las rutas existen en el working
+> tree pero la arquitectura base sigue propuesto pendiente de aprobación.
 
 ## 1. Organización propuesta
 
@@ -102,8 +104,8 @@ Ninguna de estas rutas se crea en esta revisión. `data/`, `models/` y
 
 | Entorno | Uso | Estado |
 |---|---|---|
-| Local | Desarrollo y entrenamiento local | Propuesto |
-| CI | Validación automática | **Ejecutado** (run 48896426896, success) |
+| Local | Desarrollo y entrenamiento local | **Implementado experimentalmente** (src/, tests/, reproduce.py) |
+| CI | Validación automática | **Ejecutado** (runs 48896426896, 48900311452, success) |
 | Producción | Inferencia o batch | No definido; D08 y presupuesto |
 
 Sin Azure, sin servicios de pago y sin datos reales sin autorización.
@@ -122,20 +124,26 @@ Sin Azure, sin servicios de pago y sin datos reales sin autorización.
 ## 10. Secuencia propuesta
 
 1. Aprobar esta arquitectura base y resolver decisiones bloqueantes.
-2. Autorizar la creación del esqueleto del paquete y la ejecución del workflow
-   de CI ya creado.
-3. Implementar validación de datos y contrato de features.
-4. Implementar baseline y protocolo de evaluación.
-5. Implementar entrenamiento y registro de artefactos.
-6. Definir contrato de inferencia con Backend.
-7. Evaluar, documentar y liberar solo con evidencia y aprobación humana.
+2. **Layout del paquete ya implementado experimentalmente** (src/rutitas_ml/,
+   tests/, configs/, reproduce.py, pyproject.toml package=true).
+3. **Workflow de CI ya creado y ejecutado** (docs-ci.yml, 2 runs success).
+4. **Validación de datos y contrato de features implementado experimentalmente**
+   (src/rutitas_ml/data/, features/).
+5. **Baseline y protocolo de evaluación implementados experimentalmente**
+   (src/rutitas_ml/evaluation/, baseline heurístico).
+6. **Entrenamiento y registro de artefactos implementados experimentalmente**
+   (src/rutitas_ml/training/, registry/, artifacts/).
+7. Definir contrato de inferencia con Backend (D08 — pendiente).
+8. Evaluar, documentar y liberar solo con evidencia y aprobación humana
+   (spec funcional aprobada + autorización separada).
 
 ## 11. Riesgos
 
 - D08–D16 abiertas bloquean implementación funcional.
 - La falta de datos y licencia impide entrenamiento real.
 - La restricción de fase exigió una excepción para crear el workflow; fue
-  concedida el 2026-12-11 y **se ejecutó con éxito** (run 48896426896).
+  concedida el 2026-12-11 y **se ejecutó con éxito** (runs 48896426896,
+  48900311452).
 - El presupuesto $0 limita servicios gestionados y cómputo.
 - Maps sin proveedor puede afectar features y contrato de producto.
 
