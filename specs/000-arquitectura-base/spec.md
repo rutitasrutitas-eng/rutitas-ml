@@ -132,6 +132,7 @@ contrato de producto.
 ## 8. Datos, métricas y baseline
 
 **Evidencia experimental (no aprobada):**
+
 - Dataset sintético generado por src/rutitas_ml/data/generator.py (seed 20261202)
 - Modelo: regresión logística binaria (L2, C=500, solver=lbfgs, max_iter=1000)
 - Baseline heurístico: 5 features numéricas, regla de decisión simple

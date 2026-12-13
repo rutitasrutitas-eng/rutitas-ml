@@ -10,6 +10,7 @@ La integración con el Backend sigue pendiente de contrato de producto (D08).
 **Fase 2.2 — núcleo de gobernanza + implementación experimental.** La Constitución
 de ML y AGENTS.md están propuestos y **pendientes de ratificación**.
 Existe un **pipeline experimental completo** (commits 9b1a895 + 77bae1a) con:
+
 - Código en src/rutitas_ml/ (data, features, training, evaluation, inference, registry, common)
 - Pruebas unitarias e integración (90 pruebas pasan)
 - Script de reproducción reproduce.py
@@ -17,6 +18,7 @@ Existe un **pipeline experimental completo** (commits 9b1a895 + 77bae1a) con:
 - Métricas reproducibles: Test AUC 0.5620 | Heuristic AUC 0.5921 | Δ = -0.0301 (modelo pierde vs. baseline)
 
 **Limitaciones metodológicas:**
+
 - Dataset 100 % sintético, sin datos reales ni licencia (D09 abierta)
 - Modelo: regresión logística binaria simple; sin selección de algoritmo (D10 abierta)
 - Sin contrato ML–Backend de producto (D08 abierta); el laboratorio ML-04 no es contrato de producto
