@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import joblib
 import numpy as np
 
 from rutitas_ml.common.logging import get_logger
@@ -171,6 +170,8 @@ class LogisticRegressionPredictor:
         Returns:
             Initialized predictor.
         """
+        import joblib
+
         path = Path(path)
         model, scaler = joblib.load(path)
 
