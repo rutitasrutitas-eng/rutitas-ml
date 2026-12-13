@@ -2,7 +2,7 @@
 
 ## Structure
 
-```
+```text
 tests/
 ├── unit/           # Unit tests for individual modules
 │   ├── test_generator.py
@@ -60,3 +60,4 @@ pytest --cov=src/rutitas_ml --cov-report=term-missing
 
 Tests use synthetic data generated with fixed seeds for reproducibility.
 No real data is used in tests.
+
