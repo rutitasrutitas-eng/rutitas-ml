@@ -25,7 +25,7 @@ Documentación técnica y de gobernanza del componente de machine learning.
 - [Código fuente](../src/rutitas_ml/) — pipeline experimental: data, features, training, evaluation, inference, registry, common.
 - [Pruebas](../tests/) — 90 pruebas unitarias e integración (pasan).
 - [Reproducción](../reproduce.py) — script determinista, seeds fijas.
-- [Artefactos](../output/) — model.json, training_metadata.json, evaluation.json, checksums.json (generados localmente, no versionados).
+- **Artefactos** (generados localmente en output/, no versionados) — model.json, training_metadata.json, evaluation.json, checksums.json (generados localmente, no versionados).
 
 ## Estado
 
