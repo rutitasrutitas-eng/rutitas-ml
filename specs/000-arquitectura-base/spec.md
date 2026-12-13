@@ -112,7 +112,8 @@ contrato de producto.
 - El workflow mínimo valida Markdown, JSON, YAML, TOML, enlaces internos, espejo
   constitucional y sintaxis Python.
 - El workflow fue creado bajo una excepción autorizada a `AGENTS.md` §13,
-  limitada a `.github/workflows/docs-ci.yml`; no se ha ejecutado.
+  limitada a `.github/workflows/docs-ci.yml`; **se ejecutó con éxito** en
+  run 48896426896 (commit 24b7670, 11 pasos, success).
 - El workflow actual **no valida lint, pruebas ni comportamiento del código**.
   Lint y pruebas deben definirse antes de aceptar código (D12).
 - Los controles adicionales se deciden en D12.
@@ -125,7 +126,7 @@ contrato de producto.
 | Datos → ML | No definida | D09; data card, licencia y PII |
 | Modelo → artefacto | No definida | D11, D16; registro y checksum |
 | ML → Maps | No definida | `docs/maps-pendiente.md`; proveedor, API y contrato |
-| CI → repositorio | Creada, no ejecutada (documentación y sintaxis) | Excepción autorizada a `AGENTS.md` §13; D12 |
+| CI → repositorio | **Ejecutada** (documentación y sintaxis; run 48896426896 success) | Excepción autorizada a `AGENTS.md` §13; D12 |
 
 ## 8. Datos, métricas y baseline
 
@@ -152,8 +153,8 @@ abiertas. Esta spec no declara resultados ni calidad de modelo.
 - Maps: proveedor, API, costo, licencia y contrato sin definir.
 - La restricción de fase de `AGENTS.md` §13 exigió una excepción humana para
   crear el workflow de CI; fue concedida el 2026-12-11 y limitada a
-  `.github/workflows/docs-ci.yml`. Su ejecución sigue pendiente y no se autorizan
-  workflows adicionales.
+  `.github/workflows/docs-ci.yml`. **Se ejecutó con éxito** (run 48896426896)
+  y no se autorizan workflows adicionales.
 
 ## 11. Estado de aprobación
 

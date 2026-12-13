@@ -35,11 +35,11 @@ realizó en solo lectura.
 | P03 Arquitectura proporcional | Registro ADR y plan de arquitectura | `docs/adr/`; `specs/000-arquitectura-base/plan.md` | Parcial: registro ADR y plan documental existen; no hay implementación |
 | P04 Contratos | Contrato ML–Backend, contratos de datos y Maps | Spec/contrato futuro; D08; `docs/maps-pendiente.md` | No implementado; ML-04 es referencia de laboratorio y Maps no tiene proveedor/API definidos |
 | P05 Integridad y fuente de registro | Data card, splits y registro de artefactos | Spec/data card futuras; D09, D11, D16 | Diferido a la fase de datos: data card, splits y registro de artefactos |
-| P06 Seguridad por diseño | Política, `.gitignore` y permisos locales | `SECURITY.md`; `opencode.json`; `.gitignore` | Parcial: política y permisos; sin CI ejecutado; workflow creado |
+| P06 Seguridad por diseño | Política, `.gitignore` y permisos locales | `SECURITY.md`; `opencode.json`; `.gitignore` | Parcial: política y permisos; CI ejecutado (run 48900311452 en ca7cc30); workflow creado |
 | P07 Datos y privacidad | Data card y revisión de PII | Spec/data card futuras; D09 | No implementado; no hay datos ni data card |
 | P08 Evaluación honesta y sin leakage | Protocolo de evaluación, baseline y split | Spec 001 futura; D10 | Diferido a la fase de modelado: baseline, split y evaluación |
 | P09 Verificación y evidencia | Proceso de evidencia y criterios de aceptación | `specs/README.md`; `memoria.md` | Parcial: proceso documentado; las pruebas de producto se ejecutan en fases posteriores |
-| P10 Automatización de calidad | Workflow de CI obligatorio; controles adicionales | `.github/workflows/docs-ci.yml` (creado, no ejecutado); `pyproject.toml`; D12 | **Pendiente bloqueante:** workflow creado para Markdown, JSON, YAML, TOML, enlaces y espejo; no ejecutado. Valida documentación y sintaxis; no ejecuta lint, pruebas ni comportamiento. D12 decide controles adicionales, no la obligación de CI |
+| P10 Automatización de calidad | Workflow de CI obligatorio; controles adicionales | `.github/workflows/docs-ci.yml` (ejecutado: run 48900311452 en ca7cc30, success); `pyproject.toml`; D12 | **Cumplido:** workflow ejecutado en run 48900311452 (commit ca7cc30). 11 pasos: Markdown (MD001/009/010/022/031/032/040/047), JSON, YAML, TOML, enlaces, espejo, sintaxis Python. No ejecuta lint, pruebas ni comportamiento. D12 decide controles adicionales, no la obligación de CI. Ejecución histórica: run 48896426896 en commit 24b7670. |
 | P11 Entornos y costo | Presupuesto $0 MXN y prohibición de Azure | `README.md`; `docs/index.md`; P11 | Documentado; no hay entorno operativo ni gasto |
 | P12 Agentes controlados | Permisos, propuesta de bloqueo y revisores read-only | `AGENTS.md` §10; `opencode.json`; D07 | Parcial: reglas y permisos vigentes; agentes no creados |
 | P13 Modelos y artefactos versionados | Registro de modelos y checksums; versiones documentales | P13; D11, D16; `memoria.md` §7; ADR 0001 | Diferido para modelos; el registro documental existe |
@@ -59,18 +59,18 @@ realizó en solo lectura.
 | Registro de decisiones | D01–D18 con estado y aprobador pendiente | Gobernanza |
 | Bitácora y versiones | `memoria.md` §7 | Documentos |
 | Arquitectura base documental | `specs/000-arquitectura-base/{spec,plan,tasks}.md` | Documentos |
-| Workflow de CI creado | `.github/workflows/docs-ci.yml`; no ejecutado; valida documentación y sintaxis, sin lint ni pruebas | CI |
+| Workflow de CI ejecutado | `.github/workflows/docs-ci.yml`; **success** (run 48900311452 en ca7cc30; run 48896426896 en 24b7670); 11 pasos: Markdown, JSON, YAML, TOML, enlaces, espejo, sintaxis Python; sin lint/pruebas | CI |
 | Publicación aislada | Rama de revisión; `main` no existe | Git |
 
 ## Controles que no existen
 
 Estos controles corresponden a capacidades aún no autorizadas o a fases
 posteriores. Se registran para no declararlos existentes, no como defectos de la
-Fase 2.2. Excepción: el workflow de CI es obligatorio y su falta de ejecución
-bloquea el gate documental; no se difiere.
+Fase 2.2. El workflow de CI obligatorio se ejecutó con éxito (run 48900311452 en ca7cc30);
+no bloquea el gate documental.
 
-- CI ejecutado, Gitleaks, SBOM, auditoría de dependencias, pruebas y cobertura.
-  El workflow de CI está **creado y no ejecutado**.
+- Gitleaks, SBOM, auditoría de dependencias, pruebas y cobertura.
+  El workflow de CI está **creado y ejecutado con éxito** (run 48900311452 en ca7cc30; run 48896426896 en 24b7670).
 - Dataset, data card, model card, baseline, métricas y registro de modelos.
 - Contrato ML–Backend de producto.
 - Integración de Maps: proveedor, API y contrato sin definir; ver
@@ -107,25 +107,28 @@ Si el informe original se incorpora, esta tabla debe contrastarse y corregirse.
 | H-01 | Ratificación y autoridades humanas pendientes | R01-1 | Pendiente (gate humano) |
 | H-02 | Permisos de agentes y bloqueo de publicación | R01-2 | Pendiente: D07 abierta; endurecimiento no aplicado; la publicación es un acto humano separado |
 | H-03 | Coherencia documental | R01-3 | Atendido documentalmente; ADR 0001 con alternativa A recomendada, sin cambio |
-| H-04 | Preparación técnica y controles | R01-4 | Atendido documentalmente en su alcance histórico; CI-01 es un requisito académico adicional, fuera de R01, y sigue pendiente y bloqueante |
+| H-04 | Preparación técnica y controles | R01-4 | Atendido documentalmente en su alcance histórico; CI-01 es un requisito académico adicional, fuera de R01, **cumplido (run 48900311452 en ca7cc30)** |
 | H-05 | Memoria y versiones documentales | R01-5 | Atendido documentalmente; SHA actualizados al cierre de `2026-12-11.2` |
 
 **Resultado histórico:** 3/5 atendidos (H-03, H-04, H-05); 2/5 pendientes
 (H-01, H-02). CI-01 no forma parte de los cinco hallazgos de R01 y no altera
 este resultado; es un requisito académico adicional y sigue pendiente.
 
-### CI-01 — requisito académico adicional
+### CI-01 — requisito académico adicional (cumplido)
 
 CI-01 no es uno de los cinco hallazgos históricos de R01 y no modifica el
 resultado 3/5. Es un requisito académico adicional.
 
 GitHub Actions debe ejecutarse en cada push y pull request, tanto para cambios
-documentales como de implementación. El workflow está creado en
-`.github/workflows/docs-ci.yml` y **no se ha ejecutado**; la excepción a
-`AGENTS.md` §13 fue autorizada el 2026-12-11 y se limita a ese archivo. D12
-sigue `propuesto` y decide controles adicionales, no la obligación de CI. La
-opción “ninguno” de D12 es incompatible con este requisito y debe resolverse por
-decisión humana; esta revisión no modifica D12.
+documentales como de implementación. El workflow se ejecutó con éxito en
+**run 48900311452** (commit `ca7cc30`, rama `review/initial-governance-2026-12-11`,
+fecha 2026-12-11). 11 pasos finalizaron correctamente: Markdown (MD001/009/010/
+022/031/032/040/047), JSON, YAML, TOML, enlaces internos, espejo constitucional,
+sintaxis Python. La excepción a `AGENTS.md` §13 fue autorizada el 2026-12-11 y se
+limita a `.github/workflows/docs-ci.yml`. D12 sigue `propuesto` y decide
+controles adicionales, no la obligación de CI. La opción "ninguno" de D12 es
+incompatible con este requisito y debe resolverse por decisión humana; esta
+revisión no modifica D12. Ejecución histórica previa: run 48896426896 en commit 24b7670.
 
 El workflow actual valida documentación y sintaxis Python. **No ejecuta lint,
 pruebas ni evaluación de comportamiento del código.** Antes de aceptar código
@@ -143,15 +146,15 @@ deben definirse lint y pruebas (D12).
 
 **Pendiente:**
 
-1. **PR documental:** autorización humana de publicación, ejecución real de
-   `.github/workflows/docs-ci.yml` con resultado registrado y CI-01 aprobado; no
-   depende de D07.
-2. **Ratificación:** Constitución y AGENTS con acta, versión y aprobadores
+1. **Ratificación:** Constitución y AGENTS con acta, versión y aprobadores
    identificables; no se deriva del PR.
-3. **Implementación/entrenamiento:** spec aprobada y autorización humana
+2. **Implementación/entrenamiento:** spec aprobada y autorización humana
    separada; no se deriva de la ratificación.
-4. Resolver D01–D18.
-5. Elegir la alternativa del ADR 0001; se recomienda A.
-6. Definir proveedor, API y contrato de Maps; ver `docs/maps-pendiente.md`.
+3. Resolver D01–D18.
+4. Elegir la alternativa del ADR 0001; se recomienda A.
+5. Definir proveedor, API y contrato de Maps; ver `docs/maps-pendiente.md`.
+
+> **CI-01 cumplido:** run 48900311452 (commit ca7cc30) success; no bloquea el
+> gate documental. Ejecución histórica: run 48896426896 en commit 24b7670.
 
 > Revisión documental: 2026-12-11.2 · Motivo: auditorías R01–R05 y preparación técnica · Ver `memoria.md`.

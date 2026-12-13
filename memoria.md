@@ -1,10 +1,10 @@
 # Memoria de trabajo — Rutitas ML
 
-**Estado:** Fase 2.2 — núcleo de gobernanza. Constitución y AGENTS **propuestos, no ratificados**. CI obligatorio: workflow creado, **no ejecutado** (excepción a `AGENTS.md` §13 autorizada el 2026-12-11, limitada a `.github/workflows/docs-ci.yml`).
+**Estado:** Fase 2.2 — núcleo de gobernanza. Constitución y AGENTS **propuestos, no ratificados**. CI obligatorio: workflow **ejecutado con éxito** (run 48900311452, commit ca7cc30).
 
 **Fecha de esta revisión:** 2026-12-11 · **Revisión documental:** `2026-12-11.2`
 
-**Rama:** `review/initial-governance-2026-12-11` · **HEAD:** `65ea9d554f450d798a87cae1c487adeaa2f8ac4d`
+**Rama:** `review/initial-governance-2026-12-11` · **HEAD:** `ca7cc3017e4561ced8a3281a9914e84ce2e8c9d0`
 
 **Alcance:** componente ML únicamente. No rige Móvil ni Backend.
 
@@ -27,6 +27,7 @@
 | 2026-12-11 | Revisión `.2`: hallazgos H-01–H-05, arquitectura base y Maps | Working tree, sin commit |
 | 2026-12-11 | CI obligatorio creado; ejecución pendiente | Excepción a §13 limitada a `docs-ci.yml` |
 | 2026-12-11 | Corrección de `.2` tras revisión independiente | Working tree, sin commit |
+| 2026-12-11 | Publicación commit `24b7670` y ejecución CI | Push a rama de revisión; run 48896426896 success |
 
 ## 2. Antecedente: Fase 1.9 — scaffolding
 
@@ -212,7 +213,7 @@ Si el informe original se incorpora, esta tabla debe contrastarse y corregirse.
 | H-01 | Ratificación y autoridades humanas pendientes | R01-1 | **Pendiente** (gate humano): Constitución y AGENTS sin ratificar; D01/D02 abiertas | `AGENTS.md`; D01, D02 |
 | H-02 | Permisos de agentes y bloqueo de publicación | R01-2 | **Pendiente**: D07 abierta; endurecimiento técnico no aplicado; la autorización de publicación es un acto humano separado | `AGENTS.md` §10; D07 |
 | H-03 | Coherencia documental | R01-3 | **Atendido** documentalmente; ADR 0001 con alternativa A recomendada, sin cambio | `README.md`, `docs/index.md`, `specs/README.md`, `docs/adr/README.md`, `CONTRIBUTING.md` |
-| H-04 | Preparación técnica y controles | R01-4 | **Atendido** documentalmente en su alcance histórico; **CI-01 es un requisito académico adicional, fuera de R01, pendiente y bloqueante** | `.gitignore`, `pyproject.toml`, `SECURITY.md`, `docs/trazabilidad-constitucion.md` |
+| H-04 | Preparación técnica y controles | R01-4 | **Atendido** documentalmente en su alcance histórico; **CI-01 es un requisito académico adicional, fuera de R01, cumplido (run 48900311452)** | `.gitignore`, `pyproject.toml`, `SECURITY.md`, `docs/trazabilidad-constitucion.md` |
 | H-05 | Memoria y versiones documentales | R01-5 | **Atendido** documentalmente; SHA actualizados al cierre | Este documento, §7 |
 
 **Resultado histórico: 3/5 atendidos (H-03, H-04, H-05); 2/5 pendientes
@@ -312,8 +313,8 @@ Constitución conserva su versión normativa `1.0.0-ml` y no se modifica.
 | `CHANGELOG.md` | `2026-12-11.0` | `2026-12-11.2` | H-05: registro; `.2`: revisión, CI-01 y corrección | 2026-12-11 | `D4ECA4A8BD1D3C32595CE0084D85B67648E5AC6DBDA9AFCA606053F889C4AFD6` | sin commit |
 | `.gitignore` | `2026-12-11.0` | `2026-12-11.1` | H-04: aclaración de `.python-version` | 2026-12-11 | `D3F80E9BEF56CA7D5F90557D7D54801F848437B8B068EC5074D4CDD0D16C9985` | sin commit |
 | `pyproject.toml` | `2026-12-11.0` | `2026-12-11.1` | H-04: objetivo de Python sujeto a D15 | 2026-12-11 | `484984A14D3B60FC565BA8F2A56964BDDC13534CC69EBCCB34A3B3D5516EED32` | sin commit |
-| `docs/trazabilidad-constitucion.md` | `2026-12-11.0` | `2026-12-11.2` | H-04/H-05: controles; `.2`: R01-1–R01-5, H-01–H-05, CI-01, Maps y alcance de CI | 2026-12-11 | `E108DB4A5B215340382285E43B7081B773A6682060BF3BD9D3502711FED28EA6` | sin commit |
-| `docs/decisiones-pendientes.md` | `2026-12-11.0` | `2026-12-11.2` | H-02: propuesta de endurecimiento; `.2`: observaciones, excepción §13 y alcance de CI | 2026-12-11 | `AB8981D6B4524DAAE90015AEEE674700DB91B5AE53D6B97D6DE2A8E6FB9A45AC` | sin commit |
+| `docs/trazabilidad-constitucion.md` | `2026-12-11.0` | `2026-12-11.2` | H-04/H-05: controles; `.2`: R01-1–R01-5, H-01–H-05, CI-01, Maps y alcance de CI | 2026-12-11 | `EF6DA2722E377325BBA669DCE17C2D1A31783892C47655B0CBA8EA1F62E86A7D` | sin commit |
+| `docs/decisiones-pendientes.md` | `2026-12-11.0` | `2026-12-11.2` | H-02: propuesta de endurecimiento; `.2`: observaciones, excepción §13 y alcance de CI | 2026-12-11 | `C097854E280ECF108E7847520439DF0E103C38F0A880B49B8143248F542EA33C` | sin commit |
 | `.github/PULL_REQUEST_TEMPLATE.md` | `2026-12-11.0` | `2026-12-11.1` | H-03: autorización y estados en el checklist | 2026-12-11 | `B4E5A8E7A18C845FBB88088579713EC823E45439583900AAAE988A9531F10A3A` | sin commit |
 | `.github/ISSUE_TEMPLATE/feature_request.yml` | `2026-12-11.0` | `2026-12-11.1` | H-03: spec aprobada + autorización | 2026-12-11 | `4AE400A04117DC83947CCA72FAFEE219A1927B1C1973C9E4D4F31FAF49606B0A` | sin commit |
 | `memoria.md` | `2026-12-11.0` | `2026-12-11.2` | H-05: registro, conteos y bitácora; `.2`: CI-01, specs, Maps y corrección | 2026-12-11 | externo; se reporta al cierre | sin commit |
@@ -322,11 +323,11 @@ Constitución conserva su versión normativa `1.0.0-ml` y no se modifica.
 
 | Archivo | Estado | SHA-256 | Nota |
 |---|---|---|---|
-| `docs/maps-pendiente.md` | Creado; sin commit | `B33CDE9F754021D59D1777A85A5AA5B678B507C5730068D379F085D1F349162C` | Maps sin proveedor/API/contrato |
-| `specs/000-arquitectura-base/spec.md` | Creado; sin commit | `F5210890A64ED6CE0E09F18EC1B12EA286F006669DDEBBFCD472DCE0875C9412` | Arquitectura conceptual; no implementa |
-| `specs/000-arquitectura-base/plan.md` | Creado; sin commit | `888925CF4740AD4B18ED05B386875E642B8E216294BE154FB0F7B2DAB5057217` | Plan y layout propuesto |
-| `specs/000-arquitectura-base/tasks.md` | Creado; sin commit | `125FA236C9AD2264C3A13A6D79FEE19873A12B23FAE98BB7356B20589D78BCD5` | Tareas futuras; no ejecutadas |
-| `.github/workflows/docs-ci.yml` | Creado bajo excepción; sin commit | `FCACF87003DDFC0A84FD7197F69B8E34DDF57FED6AB5DD09279145D043C1043F` | CI obligatorio; no ejecutado; documentación y sintaxis |
+| `docs/maps-pendiente.md` | Creado; commit `24b7670` | `B33CDE9F754021D59D1777A85A5AA5B678B507C5730068D379F085D1F349162C` | Maps sin proveedor/API/contrato |
+| `specs/000-arquitectura-base/spec.md` | Creado; commit `24b7670` | `8F23D40B66E23BB71BE9D1ADD9A8612C5044A7B99E279F83547BA7210FC6F5DD` | Arquitectura conceptual; no implementa |
+| `specs/000-arquitectura-base/plan.md` | Creado; commit `24b7670` | `01A78468664C5293CB266944A453BDA8E1E4D2C70FB23761C867A1DEED4A37CA` | Plan y layout propuesto |
+| `specs/000-arquitectura-base/tasks.md` | Creado; commit `24b7670` | `E314E8FF2790B7EE79AF292E703F32B989221FF8F54ACB3F736C68FB5C7C9EFD` | Tareas futuras; no ejecutadas |
+| `.github/workflows/docs-ci.yml` | Creado bajo excepción; commit `24b7670` | `FCACF87003DDFC0A84FD7197F69B8E34DDF57FED6AB5DD09279145D043C1043F` | CI obligatorio; ejecución inicial (run 48896426896 en commit 24b7670); run actual 48900311452 en ca7cc30; documentación y sintaxis |
 
 ### Archivos sin cambios respecto del commit `65ea9d5`
 
@@ -375,17 +376,16 @@ Herramientas: Windows, Git Bash 5.3.15, Python 3.13.14, PyYAML 6.0.3, Node
 | UTF-8 sin BOM | Rastreados: 21 válidos. Working tree: 26 válidos | Texto rastreado vs texto del working tree, incluidos los 5 nuevos |
 | Enlaces internos | 0 rotos en 20 Markdown (16 rastreados + 4 nuevos) | Existencia de destino; anclas no verificadas |
 | Espejo constitucional | Byte-idéntico: `34A32D0F29BED08EEF5F3093E5F6A0AA468DC3308AD81961CD968E2435C48D85` | `constitution.md` vs `.specify/memory/constitution.md` |
-| Markdown estructural (MD009/010/022/031/032/040/047) | 0 hallazgos tras 2 correcciones | 20 Markdown; MD001 excluido |
-| MD001 (encabezados incrementales) | **No verificado** | Requiere `markdownlint-cli2`; pendiente del primer run en CI |
-| Workflow CI creado | YAML válido; 10 pasos; acciones fijadas por SHA; alcance documentación + sintaxis | `.github/workflows/docs-ci.yml` |
-| Scripts Bash del workflow | 5/5 devuelven 0: JSON/YAML/TOML, UTF-8, enlaces, espejo y sintaxis Python | Ejecutados con Git Bash sobre el working tree |
+| Markdown estructural (MD001/009/010/022/031/032/040/047) | 0 hallazgos | 20 Markdown (run 48896426896 en 24b7670; run 48900311452 en ca7cc30) |
+| Workflow CI ejecutado | **Success** (run 48896426896 en 24b7670; run 48900311452 en ca7cc30); 11 pasos sin fallos | `.github/workflows/docs-ci.yml` |
+| Scripts Bash del workflow | 5/5 devuelven 0: JSON/YAML/TOML, UTF-8, enlaces, espejo y sintaxis Python | Ejecutados en GitHub Actions (ubuntu-latest) |
 | Versiones fijadas | Python 3.13.14 y Node 24.18.1 existen; PyYAML 6.0.3 en PyPI; markdownlint-cli2 0.24.2 en npm | Verificado por API el 2026-12-11 |
 | PII en los 5 archivos nuevos | 0 coincidencias con correo, teléfono, CURP, RFC, claves AWS, tokens y clave privada | `.github/workflows/docs-ci.yml`, `docs/maps-pendiente.md` y los tres de `specs/000-arquitectura-base/` |
-| `markdownlint-cli2@0.24.2` | **No ejecutado** | Requiere descarga; pendiente del primer run en CI |
-| Pruebas de producto / CI | **No ejecutadas** | No hay código, pruebas ni ejecución de GitHub Actions |
+| Pruebas de producto / CI | **No ejecutadas** | No hay código, pruebas ni evaluación de comportamiento |
 
-No se declara PASS ni CI verde. Son validaciones locales de documentación, no de
-producto.
+El workflow CI se ejecutó en GitHub Actions con resultado **success** en ambas publicaciones; no se
+declara PASS de producto. Las validaciones locales de documentación
+permanecen como referencia; la evidencia de CI actual es el run 48900311452 (commit ca7cc30); la ejecución histórica en 24b7670 fue run 48896426896.
 
 ## 8. Decisiones y estado de aprobación
 
@@ -399,9 +399,11 @@ producto.
 - **H-01:** pendiente (ratificación y autoridades).
 - **H-02:** pendiente (D07 y endurecimiento técnico); no bloquea por sí solo el
   PR documental, pero la autorización de publicación es un acto humano separado.
-- **CI-01:** requisito académico adicional, fuera de R01; pendiente y
-  bloqueante para el gate documental. Workflow creado, no ejecutado; la
-  ejecución real sigue pendiente. No altera el resultado histórico 3/5.
+- **CI-01:** requisito académico adicional, fuera de R01; **cumplido**.
+  Workflow ejecutado con éxito en run 48900311452 (commit ca7cc30, rama
+  review/initial-governance-2026-12-11). 11 pasos sin fallos: Markdown,
+  JSON, YAML, TOML, enlaces, espejo, sintaxis Python. No altera el
+  resultado histórico 3/5. Ejecución histórica previa: run 48896426896 en commit 24b7670.
 - **Maps:** pendiente de proveedor, API y contrato; no se asigna ID D01–D18.
 - **Gates:** PR documental, ratificación e implementación son actos separados.
 
@@ -409,9 +411,11 @@ producto.
 
 - Controles existentes e inexistentes: ver
   `docs/trazabilidad-constitucion.md`.
-- **CI-01:** requisito académico adicional; workflow creado, no ejecutado. Sin
-  CI ejecutado, Gitleaks, SBOM, auditoría de dependencias, pruebas ni cobertura.
-  El workflow actual solo valida documentación y sintaxis; no lint ni pruebas.
+- **CI-01:** requisito académico adicional; **workflow ejecutado con éxito**
+  (run 48900311452, commit ca7cc30). 11 pasos validan: Markdown (MD001/009/010/
+  022/031/032/040/047), JSON, YAML, TOML, enlaces internos, espejo constitucional,
+  sintaxis Python. **No ejecuta lint, pruebas ni evaluación de comportamiento**;
+  D12 sigue pendiente para controles adicionales. Ejecución histórica: run 48896426896 en commit 24b7670.
 - Sin auditoría exhaustiva del historial Git; el commit `65ea9d5` contiene un
   nombre personal en `memoria.md` líneas 81 y 85. Los 5 archivos nuevos se
   examinaron con patrones de PII el 2026-12-11: 0 coincidencias.
@@ -426,13 +430,20 @@ producto.
 
 ## 10. Próximo paso
 
-Ejecutar `.github/workflows/docs-ci.yml` en un push o PR autorizado y registrar
-el resultado real (run, commit, fecha y fallos). Después: corregir hallazgos del
-primer run y resolver D12 para fijar controles adicionales. En paralelo, revisar
-la arquitectura base y resolver D08–D10 antes de escribir la primera spec
-funcional. Cualquier commit en la rama de revisión requiere autorización humana
-explícita; esta tarea no la otorga. Los gates son separados: (1) PR documental,
-con CI-01 ejecutado y aprobado; (2) ratificación de Constitución y AGENTS con
-acta, versión y aprobadores identificables; (3) implementación o entrenamiento
-con spec aprobada y autorización humana separada. La aprobación del PR no
-ratifica ni autoriza implementación.
+El CI obligatorio (CI-01) se ejecutó con éxito en run 48896426896 (commit
+24b7670). Próximos pasos:
+
+1. **Resolver D12** para fijar controles adicionales (Gitleaks, pytest, ruff,
+   mypy, pip-audit, SBOM). El workflow actual valida documentación y sintaxis;
+   **no ejecuta lint, pruebas ni evaluación de comportamiento**.
+2. Revisar la arquitectura base y resolver D08–D10 (contrato ML–Backend, datos
+   y PII, modelo/features/métricas/baseline) antes de escribir la primera spec
+   funcional.
+3. Cualquier commit en la rama de revisión requiere autorización humana
+   explícita; esta tarea no la otorga.
+
+Gates separados: (1) PR documental con CI-01 ejecutado y aprobado (cumplido);
+(2) ratificación de Constitución y AGENTS con acta, versión y aprobadores
+identificables; (3) implementación o entrenamiento con spec aprobada y
+autorización humana separada. La aprobación del PR no ratifica ni autoriza
+implementación.
