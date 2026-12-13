@@ -7,23 +7,29 @@ Guía para usar el modelo `synthetic-logreg-v1` como herramienta independiente d
 ## Instalación
 
 ### Mínima (solo inferencia)
+
 ```bash
 python -m pip install -e ".[inference]"
 ```
+
 **Dependencias:** `numpy>=1.26.0`, `click>=8.0.0` (+ stdlib)
 
 **NO instala:** `scikit-learn`, `pandas`, `joblib`, `scipy`, `pyarrow`, `pyyaml`
 
 ### Completa (entrenamiento + inferencia)
+
 ```bash
 python -m pip install -e ".[training]"
 ```
+
 **Dependencias:** `scikit-learn>=1.3.0`, `pandas>=2.1.0`, `pyarrow>=14.0`, `joblib>=1.3.0`, `pyyaml>=6.0`, `scipy>=1.11.0` (+ base + numpy)
 
 ### Desarrollo
+
 ```bash
 python -m pip install -e ".[dev]"
 ```
+
 Incluye: `pytest`, `pytest-cov`, `ruff`, `mypy`
 
 ---
@@ -35,7 +41,9 @@ Después de instalar con `[inference]`, el comando `rutitas-ml-inference` está 
 ```bash
 # Ver ayuda
 rutitas-ml-inference --help
+```
 
+```bash
 # Ver versión
 rutitas-ml-inference --version
 ```
@@ -47,6 +55,7 @@ rutitas-ml-inference -m model.json -f '{"originCloseness":0.8,"destinationClosen
 ```
 
 **Salida (JSON):**
+
 ```json
 {
   "score": 67.069,
@@ -64,6 +73,7 @@ rutitas-ml-inference -m model.json -f '{"originCloseness":0.8,"destinationClosen
 ### Predicción por lotes
 
 **Archivo de entrada `batch.json`:**
+
 ```json
 [
   {"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9},
@@ -72,11 +82,13 @@ rutitas-ml-inference -m model.json -f '{"originCloseness":0.8,"destinationClosen
 ```
 
 **Comando:**
+
 ```bash
 rutitas-ml-inference -m model.json -b batch.json -o results.json
 ```
 
 **Salida (archivo `results.json`):**
+
 ```json
 [
   {
@@ -128,6 +140,7 @@ El CLI acepta un objeto JSON con **exactamente** estas 5 claves (orden indiferen
 | `seatCushion` | float | [0, 1] | Holgura de asientos normalizada |
 
 **Reglas:**
+
 - Todas las claves son **obligatorias**
 - Valores deben ser números en `[0, 1]`
 - Claves extra: **permitidas e ignoradas**
@@ -138,6 +151,7 @@ El CLI acepta un objeto JSON con **exactamente** estas 5 claves (orden indiferen
 ## Formato de salida JSON
 
 ### Predicción individual
+
 ```json
 {
   "score": 67.069,
@@ -159,6 +173,7 @@ El CLI acepta un objeto JSON con **exactamente** estas 5 claves (orden indiferen
 | `features` | object | Eco de las features de entrada (redondeadas a 6 decimales) |
 
 ### Predicción por lotes
+
 Array de objetos con la misma estructura.
 
 ---
@@ -238,7 +253,7 @@ El campo `coefficientsSpace` debe ser `"raw_features"` (o `"scaled_features"` co
 
 El predictor standalone reproduce **exactamente** el pipeline de entrenamiento:
 
-```
+```text
 max |pipeline − artifact| = 1.11e-16 (en 94 muestras de test)
 ```
 
@@ -249,8 +264,8 @@ max |pipeline − artifact| = 1.11e-16 (en 94 muestras de test)
 1. **PowerShell**: Usar archivos JSON o `python -c` para pasar JSON (quoting complejo).
 2. `from_training_artifact()` requiere `joblib` (instalar con `[training]`).
 3. `batch_predict` solo acepta `list[dict]` (no arrays numpy).
-4. Validación de versión: comparación exacta de string (no semver).
-5. Modelo experimental: AUC 0.562 vs heurístico 0.592 (no supera baseline).
+3. Validación de versión: comparación exacta de string (no semver).
+4. Modelo experimental: AUC 0.562 vs heurístico 0.592 (no supera baseline).
 
 ---
 
@@ -274,3 +289,4 @@ pip list | findstr /i "numpy click"
 # Ejecutar CLI
 rutitas-ml-inference -m path/to/model.json -f '{"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
 ```
+
