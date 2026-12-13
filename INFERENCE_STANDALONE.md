@@ -13,6 +13,7 @@ Guía para usar el modelo `synthetic-logreg-v1` como herramienta independiente d
 python -m pip install -e ".[inference]"
 
 ```
+
 **Dependencias:** `numpy>=1.26.0`, `click>=8.0.0` (+ stdlib)
 
 **NO instala:** `scikit-learn`, `pandas`, `joblib`, `scipy`, `pyarrow`, `pyyaml`
@@ -24,6 +25,7 @@ python -m pip install -e ".[inference]"
 python -m pip install -e ".[training]"
 
 ```
+
 **Dependencias:** `scikit-learn>=1.3.0`, `pandas>=2.1.0`, `pyarrow>=14.0`, `joblib>=1.3.0`, `pyyaml>=6.0`, `scipy>=1.11.0` (+ base + numpy)
 
 
@@ -33,6 +35,7 @@ python -m pip install -e ".[training]"
 python -m pip install -e ".[dev]"
 
 ```
+
 Incluye: `pytest`, `pytest-cov`, `ruff`, `mypy`
 
 ---
@@ -154,6 +157,7 @@ El CLI acepta un objeto JSON con **exactamente** estas 5 claves (orden indiferen
 | `seatCushion` | float | [0, 1] | Holgura de asientos normalizada |
 
 **Reglas:**
+
 - Todas las claves son **obligatorias**
 - Valores deben ser números en `[0, 1]`
 - Claves extra: **permitidas e ignoradas**
@@ -275,7 +279,7 @@ El campo `coefficientsSpace` debe ser `"raw_features"` (o `"scaled_features"` co
 
 El predictor standalone reproduce **exactamente** el pipeline de entrenamiento:
 
-```
+```text
 max |pipeline − artifact| = 1.11e-16 (en 94 muestras de test)
 
 ```
