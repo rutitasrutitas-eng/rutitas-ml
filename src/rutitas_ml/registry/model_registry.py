@@ -10,7 +10,7 @@ import hashlib
 import json
 import shutil
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -311,7 +311,7 @@ def create_model_metadata(
     return ModelMetadata(
         version=version,
         algorithm=algorithm,
-        created_at=datetime.utcnow().isoformat() + "Z",
+        created_at=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         dataset_hash=dataset_hash,
         model_hash=model_hash,
         train_metrics=train_metrics,
