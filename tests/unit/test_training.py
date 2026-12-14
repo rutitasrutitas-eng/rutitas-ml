@@ -1,18 +1,17 @@
 """Unit tests for training pipeline."""
 
 import numpy as np
-import pandas as pd
 import pytest
 
+from rutitas_ml.data import GeneratorConfig, generate_dataset, split_by_scenario
 from rutitas_ml.training import (
+    EXPECTED_FEATURES,
+    MODEL_VERSION,
     TrainingConfig,
     TrainingResult,
-    train_model,
-    MODEL_VERSION,
-    EXPECTED_FEATURES,
     compute_metrics,
+    train_model,
 )
-from rutitas_ml.data import generate_dataset, GeneratorConfig, split_by_scenario
 
 
 class TestTrainingConfig:
