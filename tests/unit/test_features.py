@@ -2,16 +2,13 @@
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from rutitas_ml.features import (
     FEATURE_CONTRACT,
     FEATURE_NAMES,
     FEATURE_SPECS,
-    FeatureSpec,
     FeatureValidator,
     get_feature_contract,
-    validate_features,
 )
 
 
@@ -37,7 +34,7 @@ class TestFeatureContract:
 
     def test_contract_structure(self):
         """Each feature spec should have required fields."""
-        for name, spec in FEATURE_CONTRACT.items():
+        for _name, spec in FEATURE_CONTRACT.items():
             assert "type" in spec
             assert "min" in spec
             assert "max" in spec

@@ -5,13 +5,10 @@ import pandas as pd
 import pytest
 
 from rutitas_ml.evaluation import (
+    EXPECTED_FEATURES,
     evaluate_by_segment,
     evaluate_model,
-    check_leakage,
-    compare_with_heuristic,
-    EXPECTED_FEATURES,
 )
-from rutitas_ml.training import compute_metrics, _compute_heuristic_score
 
 
 class _DummyModel:
@@ -95,7 +92,7 @@ class TestEvaluateBySegment:
         segment_metrics = evaluate_by_segment(y_true, y_pred, segments)
 
         assert len(segment_metrics) <= 10
-        for seg, metrics in segment_metrics.items():
+        for _seg, metrics in segment_metrics.items():
             assert "samples" in metrics
             assert "auc" in metrics
             assert "positiveRate" in metrics
@@ -116,8 +113,7 @@ class TestEvaluateBySegment:
         """Segment with only one class should be skipped."""
         y_true = np.array([0, 0, 0, 1, 1, 1])
         y_pred = np.array([0.1, 0.2, 0.3, 0.7, 0.8, 0.9])
-        segments = np.array([0, 0, 0, 1, 1, 1])
 
         # Segment 0 has only class 0, segment 1 has only class 1
-        segment_metrics = evaluate_by_segment(y_true, y_pred, np.array([0, 0, 0, 0, 0, 0]))
+        segment_metrics = evaluate_by_segment(y_true, y_pred, np.array([0, 0, 0, 0, 0, 0]))  # type: ignore[arg-type]
         assert len(segment_metrics) == 0  # All same class, skipped

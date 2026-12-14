@@ -7,15 +7,15 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from rutitas_ml.data import GeneratorConfig, generate_dataset, split_by_scenario
 from rutitas_ml.inference import (
+    EXPECTED_FEATURES,
+    MODEL_VERSION,
     LogisticRegressionPredictor,
     PredictionResult,
     validate_input_features,
-    MODEL_VERSION,
-    EXPECTED_FEATURES,
 )
-from rutitas_ml.training import train_model, TrainingConfig
-from rutitas_ml.data import generate_dataset, GeneratorConfig, split_by_scenario
+from rutitas_ml.training import TrainingConfig, train_model
 
 
 class TestPredictionResult:
@@ -43,7 +43,6 @@ class TestLogisticRegressionPredictor:
         result = generate_dataset(config)
         train_df, test_df = split_by_scenario(result.dataframe, train_ratio=0.8)
 
-        train_config = TrainingConfig(n_samples=500, epochs=100)
         result = train_model(train_df, test_df, TrainingConfig(n_samples=500, epochs=100))
 
         # Save model to temp file
@@ -63,7 +62,13 @@ class TestLogisticRegressionPredictor:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             json.dump({
                 "algorithmVersion": "wrong-version",
-                "features": ["originCloseness", "destinationCloseness", "timeCloseness", "directionSimilarity", "seatCushion"],
+                "features": [
+                    "originCloseness",
+                    "destinationCloseness",
+                    "timeCloseness",
+                    "directionSimilarity",
+                    "seatCushion",
+                ],
                 "intercept": -3.0,
                 "weights": [1.0, 1.0, 1.0, 1.0, 1.0],
             }, f)
