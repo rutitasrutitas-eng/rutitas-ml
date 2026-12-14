@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from rutitas_ml.inference import LogisticRegressionPredictor, validate_input_features
-from rutitas_ml.training import train_model, TrainingConfig
-from rutitas_ml.data import generate_dataset, GeneratorConfig, split_by_scenario
+from rutitas_ml.data import GeneratorConfig, generate_dataset, split_by_scenario
+from rutitas_ml.inference import LogisticRegressionPredictor
+from rutitas_ml.training import TrainingConfig, train_model
 
 
 class TestCLI:
@@ -120,7 +120,11 @@ class TestCLI:
 
     def test_model_not_found(self):
         """Test error when model file doesn't exist."""
-        result = self.run_cli(["-m", "nonexistent.json", "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'])
+        result = self.run_cli([
+            "-m", "nonexistent.json",
+            "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,'
+            '"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
+        ])
 
         assert result.returncode == 2
         assert "not found" in result.stderr.lower()
@@ -132,7 +136,11 @@ class TestCLI:
             model_path = Path(f.name)
 
         try:
-            result = self.run_cli(["-m", str(model_path), "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'])
+            result = self.run_cli([
+                "-m", str(model_path),
+                "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,'
+                '"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
+            ])
 
             assert result.returncode == 3
             assert "invalid json" in result.stderr.lower()
@@ -145,14 +153,24 @@ class TestCLI:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as f:
             json.dump({
                 "algorithmVersion": "wrong-version",
-                "features": ["originCloseness", "destinationCloseness", "timeCloseness", "directionSimilarity", "seatCushion"],
+                "features": [
+                    "originCloseness",
+                    "destinationCloseness",
+                    "timeCloseness",
+                    "directionSimilarity",
+                    "seatCushion",
+                ],
                 "intercept": -3.0,
                 "weights": [1.0, 1.0, 1.0, 1.0, 1.0],
             }, f)
             bad_model_path = Path(f.name)
 
         try:
-            result = self.run_cli(["-m", str(bad_model_path), "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'])
+            result = self.run_cli([
+                "-m", str(bad_model_path),
+                "-f", '{"originCloseness":0.8,"destinationCloseness":0.7,'
+                '"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
+            ])
 
             assert result.returncode == 4
             assert "version mismatch" in result.stderr.lower()

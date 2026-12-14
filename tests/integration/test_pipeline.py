@@ -6,11 +6,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from rutitas_ml.data import generate_dataset, GeneratorConfig, split_by_scenario
-from rutitas_ml.training import train_model, TrainingConfig, MODEL_VERSION, EXPECTED_FEATURES
+from rutitas_ml.data import GeneratorConfig, generate_dataset, split_by_scenario
 from rutitas_ml.evaluation import check_leakage, compare_with_heuristic
 from rutitas_ml.inference import LogisticRegressionPredictor, validate_input_features
 from rutitas_ml.registry import ModelRegistry, create_model_metadata
+from rutitas_ml.training import EXPECTED_FEATURES, MODEL_VERSION, TrainingConfig, train_model
 
 
 class TestFullPipeline:
@@ -187,7 +187,7 @@ class TestFullPipeline:
         model_path = temp_dirs["artifacts"] / "model.json"
         train_result.save_model(model_path)
 
-        predictor = LogisticRegressionPredictor.from_json(model_path)
+        LogisticRegressionPredictor.from_json(model_path)
 
         # Valid input
         valid, errors = validate_input_features({

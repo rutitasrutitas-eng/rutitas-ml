@@ -14,10 +14,7 @@ import click
 
 from rutitas_ml.inference import (
     LogisticRegressionPredictor,
-    PredictionResult,
     validate_input_features,
-    MODEL_VERSION,
-    EXPECTED_FEATURES,
 )
 
 
@@ -163,7 +160,9 @@ def main(
 
     \b
     # Single prediction
-    rutitas-ml-inference -m model.json -f '{"originCloseness":0.8,"destinationCloseness":0.7,"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
+    rutitas-ml-inference -m model.json \
+      -f '{"originCloseness":0.8,"destinationCloseness":0.7,' \
+      '"timeCloseness":0.6,"directionSimilarity":0.5,"seatCushion":0.9}'
 
     \b
     # Batch prediction from file

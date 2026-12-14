@@ -267,10 +267,10 @@ def compute_metrics(
 ) -> dict[str, float]:
     """Compute evaluation metrics."""
     from sklearn.metrics import (
-        roc_auc_score,
         accuracy_score,
         brier_score_loss,
         log_loss,
+        roc_auc_score,
     )
 
     # Optimal threshold for accuracy
@@ -416,4 +416,4 @@ def train_model(
 def load_model(path: Path) -> dict[str, Any]:
     """Load model from JSON file (Backend-compatible format)."""
     content = path.read_text()
-    return json.loads(content)
+    return json.loads(content)  # type: ignore[no-any-return]

@@ -61,9 +61,9 @@ FEATURE_SPECS = {
     name: FeatureSpec(
         name=name,
         dtype=float,
-        min_value=spec["min"],
-        max_value=spec["max"],
-        unit=spec["unit"],
+        min_value=spec["min"],  # type: ignore[arg-type]
+        max_value=spec["max"],  # type: ignore[arg-type]
+        unit=spec["unit"],  # type: ignore[arg-type]
     )
     for name, spec in FEATURE_CONTRACT.items()
 }
