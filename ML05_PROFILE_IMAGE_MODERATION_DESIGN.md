@@ -1,8 +1,8 @@
 # ML05 Design: ProfileImageModeration
 
-**Status:** `propuesto` (Design Phase)  
-**Author:** Byron (ML Responsible)  
-**Date:** 2026-12-14  
+**Status:** `propuesto` (Design Phase)
+**Author:** Byron (ML Responsible)
+**Date:** 2026-12-14
 **Dependencies:** ML04 (closed), D08 (contract), Azure subscription
 
 ---
@@ -32,6 +32,15 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 | **Data** | User-uploaded profile images only |
 | **Provider** | Azure AI Content Safety (proposed) |
 | **Budget** | $0 MXN (Azure for Students / free tier) |
+
+> **IMPORTANTE -- Estado del documento:**
+
+> - Este documento es **exclusivamente una propuesta de diseno** (`propuesto`).
+> - **No existe implementacion de ML05** (codigo, modelo, pipeline, API, CLI, tests).
+> - **No existe integracion con Backend ni Android** (contrato D08 pendiente).
+> - **No existen recursos Azure desplegados** ni servicio operativo.
+> - Su implementacion depende de las aprobaciones y decisiones pendientes (Seccion 13).
+> - No presenta el diseno como aprobado ni comprometido.
 
 ---
 

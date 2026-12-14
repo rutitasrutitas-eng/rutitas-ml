@@ -1,8 +1,8 @@
 # ML04 Technical Closure Report
 
-**Date:** 2026-12-14  
-**Model:** `synthetic-logreg-v1`  
-**Status:** Experimental — NOT production-ready  
+**Date:** 2026-12-14
+**Model:** `synthetic-logreg-v1`
+**Status:** Experimental — NOT production-ready
 **Commit:** `d99f02f` (feature/ml-pipeline-artifact-fix)
 
 ---
@@ -131,6 +131,12 @@ label ~ Bernoulli(label_prob)
 | `output/artifacts/model_hash.txt` | `c58a7805...` | File hash of model.json |
 
 **Model Fingerprint:** `e7b2a3282707a5db1b3c1bac6dbec25eb4099f4a67efdb4f33c4835b4c18ff96`
+
+### Evidence Package (ZIP)
+
+| Artifact | SHA-256 |
+|----------|---------|
+| `ML04_EVIDENCE_PACKAGE_synthetic-logreg-v1_2026-12-13.zip` | `9123d782feb52835a7dcb8b84c4592b7000b71c07bbe48d000f174e1d314b7cf` |
 
 ### Equivalence Verification
 
