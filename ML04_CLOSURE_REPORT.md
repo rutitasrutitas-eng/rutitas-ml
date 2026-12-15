@@ -1,4 +1,4 @@
-﻿# ML04 Technical Closure Report
+# ML04 Technical Closure Report
 
 **Date:** 2026-12-14
 **Model:** `synthetic-logreg-v1`

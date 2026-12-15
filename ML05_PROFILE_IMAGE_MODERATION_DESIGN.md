@@ -1,4 +1,4 @@
-﻿# ML05 Design: Profile Image Moderation
+# ML05 Design: Profile Image Moderation
 
 **Status:** `implementado (laboratorio, Testing Ãºnicamente)`
 **Author:** Byron (ML Responsible)
