@@ -2,18 +2,17 @@
 
 import json
 
-import numpy as np
 import pandas as pd
 import pytest
 
 from rutitas_ml.data.generator import (
-    GeneratorConfig,
+    COLUMN_NAMES,
+    FEATURE_NAMES,
     GenerationResult,
+    GeneratorConfig,
     generate_dataset,
     load_dataset,
     split_by_scenario,
-    FEATURE_NAMES,
-    COLUMN_NAMES,
 )
 from rutitas_ml.features import FEATURE_NAMES as FEAT_NAMES
 

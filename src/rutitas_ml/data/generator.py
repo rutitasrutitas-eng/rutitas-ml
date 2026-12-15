@@ -9,9 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -339,14 +338,14 @@ def split_by_scenario(
 
 def _get_feature_matrix(df: pd.DataFrame) -> np.ndarray:
     """Extract feature matrix from dataframe."""
-    return df[FEATURE_NAMES].values
+    return df[FEATURE_NAMES].values  # type: ignore[no-any-return]
 
 
 def _get_labels(df: pd.DataFrame) -> np.ndarray:
     """Extract labels from dataframe."""
-    return df["label"].values
+    return df["label"].values  # type: ignore[no-any-return]
 
 
 def _get_scenario_ids(df: pd.DataFrame) -> np.ndarray:
     """Extract scenario IDs from dataframe."""
-    return df["scenarioId"].values
+    return df["scenarioId"].values  # type: ignore[no-any-return]

@@ -86,7 +86,7 @@ class LogisticRegressionPredictor:
         logger.info("Initialized predictor with %d features", len(self.weights))
 
     @classmethod
-    def from_json(cls, path: str | Path) -> "LogisticRegressionPredictor":
+    def from_json(cls, path: str | Path) -> LogisticRegressionPredictor:
         """
         Load predictor from Backend-compatible JSON file.
 
@@ -157,7 +157,7 @@ class LogisticRegressionPredictor:
         return cls(intercept=intercept, weights=weights.tolist())
 
     @classmethod
-    def from_training_artifact(cls, path: str | Path) -> "LogisticRegressionPredictor":
+    def from_training_artifact(cls, path: str | Path) -> LogisticRegressionPredictor:
         """
         Load predictor from a joblib training artifact containing ``(model, scaler)``.
 
@@ -217,9 +217,9 @@ class LogisticRegressionPredictor:
 
         # Apply sigmoid with numerical stability
         if linear >= 0:
-            return 1.0 / (1.0 + np.exp(-linear))
+            return 1.0 / (1.0 + np.exp(-linear))  # type: ignore[no-any-return]
         else:
-            return np.exp(linear) / (1.0 + np.exp(linear))
+            return float(np.exp(linear) / (1.0 + np.exp(linear)))
 
     def predict_score(self, features: dict[str, float] | np.ndarray) -> float:
         """
