@@ -2,10 +2,9 @@
 
 import logging
 import sys
-from typing import Optional
 
 
-def setup_logging(level: int = logging.INFO, format_string: Optional[str] = None) -> None:
+def setup_logging(level: int = logging.INFO, format_string: str | None = None) -> None:
     """
     Configure root logger for the application.
 

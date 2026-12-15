@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from rutitas_ml.common.logging import get_logger
-from rutitas_ml.training import compute_metrics, _compute_heuristic_score
+from rutitas_ml.training import _compute_heuristic_score, compute_metrics
 
 logger = get_logger(__name__)
 
@@ -149,7 +149,7 @@ def evaluate_by_segment(
     Returns:
         Dictionary mapping segment value to metrics dict.
     """
-    from sklearn.metrics import roc_auc_score, accuracy_score, brier_score_loss, log_loss
+    from sklearn.metrics import accuracy_score, brier_score_loss, log_loss, roc_auc_score
 
     y_true = np.asarray(y_true)
     y_pred_proba = np.asarray(y_pred_proba)

@@ -8,8 +8,8 @@ __author__ = "Rutitas ML Team"
 # Lazy submodule imports to avoid pulling heavy dependencies (pandas, sklearn, etc.)
 # at package import time. Submodules are loaded on first access.
 import sys
-from types import ModuleType
 from importlib import import_module
+from types import ModuleType
 
 _SUBMODULES = {
     "data": "rutitas_ml.data",

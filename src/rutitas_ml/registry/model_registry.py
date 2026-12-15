@@ -9,8 +9,8 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -57,14 +57,14 @@ class ModelMetadata:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ModelMetadata":
+    def from_dict(cls, data: dict[str, Any]) -> ModelMetadata:
         return cls(**data)
 
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), indent=2)
 
     @classmethod
-    def from_json(cls, json_str: str) -> "ModelMetadata":
+    def from_json(cls, json_str: str) -> ModelMetadata:
         return cls.from_dict(json.loads(json_str))
 
 
@@ -311,7 +311,7 @@ def create_model_metadata(
     return ModelMetadata(
         version=version,
         algorithm=algorithm,
-        created_at=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        created_at=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         dataset_hash=dataset_hash,
         model_hash=model_hash,
         train_metrics=train_metrics,
