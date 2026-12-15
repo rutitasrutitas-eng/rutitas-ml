@@ -1,8 +1,8 @@
-# ML04 Technical Closure Report
+﻿# ML04 Technical Closure Report
 
 **Date:** 2026-12-14  
 **Model:** `synthetic-logreg-v1`  
-**Status:** Experimental — NOT production-ready  
+**Status:** Experimental â€” NOT production-ready  
 **Implementation commit:** `d99f02f` (feature/ml-pipeline-artifact-fix)  
 **PR #7 HEAD:** `07cbc788d71f89b97337750c35f97b06ecaaff1c`  
 
@@ -14,7 +14,7 @@ ML04 (`synthetic-logreg-v1`) is an **experimental** logistic regression model fo
 
 **Key Metrics:**
 
-| Metric | Model | Heuristic | Δ |
+| Metric | Model | Heuristic | Î” |
 |--------|-------|-----------|---|
 | Test AUC | 0.5620 | 0.5921 | -0.0301 |
 | Accuracy@0.5 | 0.5638 | 0.5745 | -0.0107 |
@@ -32,7 +32,7 @@ ML04 (`synthetic-logreg-v1`) is an **experimental** logistic regression model fo
 ### Model Architecture
 
 - **Algorithm**: Logistic Regression (Binary)
-- **Regularization**: L2 (C=500, λ=0.002)
+- **Regularization**: L2 (C=500, Î»=0.002)
 - **Solver**: LBFGS
 - **Max Iterations**: 1000
 - **Tolerance**: 1e-4
@@ -40,11 +40,11 @@ ML04 (`synthetic-logreg-v1`) is an **experimental** logistic regression model fo
 
 ### Features (5, in order)
 
-1. `originCloseness` ∈ [0,1]
-2. `destinationCloseness` ∈ [0,1]
-3. `timeCloseness` ∈ [0,1]
-4. `directionSimilarity` ∈ [0,1]
-5. `seatCushion` ∈ [0,1]
+1. `originCloseness` âˆˆ [0,1]
+2. `destinationCloseness` âˆˆ [0,1]
+3. `timeCloseness` âˆˆ [0,1]
+4. `directionSimilarity` âˆˆ [0,1]
+5. `seatCushion` âˆˆ [0,1]
 
 ### Coefficients (Raw Feature Space)
 
@@ -94,9 +94,9 @@ label ~ Bernoulli(label_prob)
 
 ### Vectors vs. HTTP Scenarios
 
-The model vectors (`[originCloseness, destinationCloseness, timeCloseness, directionSimilarity, seatCushion]` ∈ [0,1]) are **mathematical feature inputs** used during training and inference. They are **not** HTTP scenarios.
+The model vectors (`[originCloseness, destinationCloseness, timeCloseness, directionSimilarity, seatCushion]` âˆˆ [0,1]) are **mathematical feature inputs** used during training and inference. They are **not** HTTP scenarios.
 
-HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) are a **separate integration layer** that consumes `algorithmVersion` and returns `recommendations` with `tripId`, `score` (0–100), `pickupDistanceKm`, `dropoffDistanceKm`, `departureDifferenceMinutes`, `availableSeats`, `reasons`, and `algorithmVersion`. The ML04 model outputs are **not** directly consumed by this HTTP endpoint in the current implementation.
+HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) are a **separate integration layer** that consumes `algorithmVersion` and returns `recommendations` with `tripId`, `score` (0â€“100), `pickupDistanceKm`, `dropoffDistanceKm`, `departureDifferenceMinutes`, `availableSeats`, `reasons`, and `algorithmVersion`. The ML04 model outputs are **not** directly consumed by this HTTP endpoint in the current implementation.
 
 ---
 
@@ -114,13 +114,13 @@ HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) ar
 
 ## 5. Evaluation Results
 
-| Metric | Model | Heuristic | Δ (Model - Heuristic) |
+| Metric | Model | Heuristic | Î” (Model - Heuristic) |
 |--------|-------|-----------|----------------------|
 | Test AUC | 0.5620 | 0.5921 | -0.0301 |
 | Accuracy@0.5 | 0.5638 | 0.5745 | -0.0107 |
 | Brier Score | 0.2516 | 0.2415 | +0.0101 |
 | Log Loss | 0.6967 | 0.6768 | +0.0199 |
-| Test Samples | 94 | 94 | — |
+| Test Samples | 94 | 94 | â€” |
 
 **Key Finding:** Model underperforms heuristic on ALL metrics. Even a trivial majority-class predictor would outperform it on accuracy (0.564 vs 0.596).
 
@@ -153,11 +153,11 @@ HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) ar
 
 | Check | Result |
 |-------|--------|
-| Pipeline ↔ Artifact (max \|diff\|) | 1.11e-16 ✅ |
-| Fingerprint matches historical | ✅ |
-| Test vector `[0.8,0.7,0.6,0.5,0.8]` → Score 64.585 | ✅ |
-| Unit tests: 115 pass | ✅ |
-| ZIP contents: 9 files, all hashes match | ✅ |
+| Pipeline â†” Artifact (max \|diff\|) | 1.11e-16 âœ… |
+| Fingerprint matches historical | âœ… |
+| Test vector `[0.8,0.7,0.6,0.5,0.8]` â†’ Score 64.585 | âœ… |
+| Unit tests: 115 pass | âœ… |
+| ZIP contents: 9 files, all hashes match | âœ… |
 
 **Only evidence that can be verified from the repository is reported above. No additional claims are made.**
 
@@ -178,7 +178,7 @@ HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) ar
 }
 ```
 
-**Key:** `coefficientsSpace: "raw_features"` — coefficients are folded to raw feature space. **NO StandardScaler at inference.**
+**Key:** `coefficientsSpace: "raw_features"` â€” coefficients are folded to raw feature space. **NO StandardScaler at inference.**
 
 ### Inference API
 
@@ -202,22 +202,22 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 
 | Limitation | Status | Blocker |
 |------------|--------|---------|
-| **Experimental only** | ⚠️ | Not production-approved |
-| **Circular labels** | ❌ | Labels from same heuristic model learns |
-| **Weights ≠ Backend** | ❌ | Generator: 1.0 each vs Backend: 0.30/0.30/0.20/0.15/0.05 |
-| **No superiority** | ❌ | AUC 0.562 < 0.592 (heuristic); worse than baseline |
-| **Synthetic data only** | ⚠️ | 100% synthetic, no real data (D09 open) |
-| **No contract ML↔Backend** | ❌ | D08 open |
-| **No data card/license** | ❌ | D09 open |
-| **No approved registry** | ❌ | D11/D16 open |
-| **No lockfile** | ⚠️ | D13 open (uv.lock missing) |
-| **Python 3.13** | ⚠️ | Not validated in Azure (D15) |
-| **CI limited** | ⚠️ | Only docs/syntax; no lint/tests (D12 open) |
-| **ML05 integration** | ⚠️ | Implemented in Backend, experimental only (D08 open) |
+| **Experimental only** | âš ï¸ | Not production-approved |
+| **Circular labels** | âŒ | Labels from same heuristic model learns |
+| **Weights â‰  Backend** | âŒ | Generator: 1.0 each vs Backend: 0.30/0.30/0.20/0.15/0.05 |
+| **No superiority** | âŒ | AUC 0.562 < 0.592 (heuristic); worse than baseline |
+| **Synthetic data only** | âš ï¸ | 100% synthetic, no real data (D09 open) |
+| **No contract MLâ†”Backend** | âŒ | D08 open |
+| **No data card/license** | âŒ | D09 open |
+| **No approved registry** | âŒ | D11/D16 open |
+| **No lockfile** | âš ï¸ | D13 open (uv.lock missing) |
+| **Python 3.13** | âš ï¸ | Not validated in Azure (D15) |
+| **CI limited** | âš ï¸ | Only docs/syntax; no lint/tests (D12 open) |
+| **ML05 integration** | âš ï¸ | Implemented in Backend, experimental only (D08 open) |
 
 ---
 
-## 8. Decisions Pending (D01–D18)
+## 8. Decisions Pending (D01â€“D18)
 
 | ID | Decision | Status |
 |----|----------|--------|
@@ -228,7 +228,7 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 | D05 | ADR location | Propuesto |
 | D06 | Memory location | Propuesto |
 | D07 | Agent permissions | Propuesto |
-| **D08** | **ML–Backend contract** | **Propuesto** |
+| **D08** | **MLâ€“Backend contract** | **Propuesto** |
 | **D09** | **Data source/license/PII** | **Propuesto** |
 | **D10** | **Model/features/metrics** | **Propuesto** |
 | **D11/D16** | **Model registry/storage** | **Propuesto** |
@@ -250,16 +250,16 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 
 **Reasoning:**
 
-1. ✅ Pipeline implemented and reproducible
-2. ✅ Model exported and verifiable (fingerprint match)
-3. ✅ Inference standalone (numpy + click only)
-4. ✅ CLI functional with validation
-5. ✅ 115 tests pass (115 passed, 0 failed)
-6. ❌ **Model does NOT beat heuristic** — fundamental limitation
-7. ❌ **Circular labels** — fundamental methodological flaw
-8. ❌ **No production approval** — all D08–D18 pending
+1. âœ… Pipeline implemented and reproducible
+2. âœ… Model exported and verifiable (fingerprint match)
+3. âœ… Inference standalone (numpy + click only)
+4. âœ… CLI functional with validation
+5. âœ… 115 tests pass (115 passed, 0 failed)
+6. âŒ **Model does NOT beat heuristic** â€” fundamental limitation
+7. âŒ **Circular labels** â€” fundamental methodological flaw
+8. âŒ **No production approval** â€” all D08â€“D18 pending
 
-### Final Status: **EXPERIMENTAL ONLY — DO NOT DEPLOY**
+### Final Status: **EXPERIMENTAL ONLY â€” DO NOT DEPLOY**
 
 ---
 
@@ -267,16 +267,16 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 
 | Action | Status |
 |--------|--------|
-| Pipeline implementation | ✅ Done |
-| Reproducible training | ✅ Done |
-| Model export (Backend-compatible) | ✅ Done |
-| Inference API (Python + CLI) | ✅ Done |
-| Tests (115 passing) | ✅ Done |
-| Artifact hashes verified | ✅ Done |
-| Fingerprint verified | ✅ Done |
-| ML04 evidence package | ✅ Created (`ML04_EVIDENCE_PACKAGE...zip`) |
-| Documentation updated | ✅ Done (README, ML04_CLOSURE_REPORT) |
-| Discrepancies documented | ✅ Done (see below) |
+| Pipeline implementation | âœ… Done |
+| Reproducible training | âœ… Done |
+| Model export (Backend-compatible) | âœ… Done |
+| Inference API (Python + CLI) | âœ… Done |
+| Tests (115 passing) | âœ… Done |
+| Artifact hashes verified | âœ… Done |
+| Fingerprint verified | âœ… Done |
+| ML04 evidence package | âœ… Created (`ML04_EVIDENCE_PACKAGE...zip`) |
+| Documentation updated | âœ… Done (README, ML04_CLOSURE_REPORT) |
+| Discrepancies documented | âœ… Done (see below) |
 
 ---
 
@@ -284,12 +284,12 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 
 | Issue | Status | Resolution |
 |-------|--------|------------|
-| `generation_metadata.json` not in `checksums.json` | ℹ️ BY DESIGN | File in `output/data/` (dataset metadata), not in `artifacts/`. Its `dataset_hash` matches `checksums.dataset.contentSha256`. File SHA-256: `6f21712c...` provided in package manifest but not in `checksums.json`. |
-| `generation_metadata.json` not in `output/artifacts/` | ℹ️ BY DESIGN | Stored in `output/data/` (dataset metadata), not model artifact. |
-| `reproduce.py` defaults differ | ℹ️ KNOWN | Defaults: 3000 samples, 900 epochs; artifacts use `--samples 500 --epochs 100` |
-| `model_hash.txt` ≠ `modelFingerprintSha256` | ✅ EXPECTED | `model_hash.txt` = file hash; fingerprint = canonical JSON hash |
-| `dataset_hash.txt` = `dataset.fileSha256` | ✅ EXPECTED | Both are file hash of `dataset.parquet` |
-| No `test_data.json` | ℹ️ BY DESIGN | Tests generate data on-the-fly with deterministic seeds (`data_seed=42`, `split_seed=1809`). CLI accepts batch JSON files. |
+| `generation_metadata.json` not in `checksums.json` | â„¹ï¸ BY DESIGN | File in `output/data/` (dataset metadata), not in `artifacts/`. Its `dataset_hash` matches `checksums.dataset.contentSha256`. File SHA-256: `6f21712c...` provided in package manifest but not in `checksums.json`. |
+| `generation_metadata.json` not in `output/artifacts/` | â„¹ï¸ BY DESIGN | Stored in `output/data/` (dataset metadata), not model artifact. |
+| `reproduce.py` defaults differ | â„¹ï¸ KNOWN | Defaults: 3000 samples, 900 epochs; artifacts use `--samples 500 --epochs 100` |
+| `model_hash.txt` â‰  `modelFingerprintSha256` | âœ… EXPECTED | `model_hash.txt` = file hash; fingerprint = canonical JSON hash |
+| `dataset_hash.txt` = `dataset.fileSha256` | âœ… EXPECTED | Both are file hash of `dataset.parquet` |
+| No `test_data.json` | â„¹ï¸ BY DESIGN | Tests generate data on-the-fly with deterministic seeds (`data_seed=42`, `split_seed=1809`). CLI accepts batch JSON files. |
 
 ---
 
@@ -297,9 +297,9 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 
 | Role | Status |
 |------|--------|
-| Technical Lead (Byron) | ✅ Reviewed |
+| Technical Lead (Byron) | âœ… Reviewed |
 | ML04 Status | **CLOSED (Technical Completion)** |
-| Production Approval | ❌ DENIED — Experimental only |
+| Production Approval | âŒ DENIED â€” Experimental only |
 
 ---
 

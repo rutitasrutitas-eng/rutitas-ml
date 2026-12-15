@@ -1,6 +1,6 @@
-# ML05 Design: Profile Image Moderation
+﻿# ML05 Design: Profile Image Moderation
 
-**Status:** `implementado (laboratorio, Testing únicamente)`  
+**Status:** `implementado (laboratorio, Testing Ãºnicamente)`  
 **Author:** Byron (ML Responsible)  
 **Date:** 2026-12-14  
 **Dependencies:** ML04 (closed, experimental), D08 (contract, pending)  
@@ -37,13 +37,13 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 
 > **IMPORTANTE -- Estado del documento:**
 >
-> - Este documento **NO es exclusivamente una propuesta de diseño**. ML05 tiene una **implementación real** en el Backend.
-> - **Existe implementación de ML05** (código, pruebas, laboratorio Testing).
-> - **Existe integración con Backend** (contrato D08 implementado en código).
-> - **No existen recursos Azure desplegados** ni servicio operativo en producción.
-> - **Azure Content Safety NO está activado ni aprobado para producción.**
-> - La implementación actual usa un proveedor **mock/sintético** exclusivamente en entorno `Testing`.
-> - La persistencia física con MongoDB sigue **pendiente de validación real**.
+> - Este documento **NO es exclusivamente una propuesta de diseÃ±o**. ML05 tiene una **implementaciÃ³n real** en el Backend.
+> - **Existe implementaciÃ³n de ML05** (cÃ³digo, pruebas, laboratorio Testing).
+> - **Existe integraciÃ³n con Backend** (contrato D08 implementado en cÃ³digo).
+> - **No existen recursos Azure desplegados** ni servicio operativo en producciÃ³n.
+> - **Azure Content Safety NO estÃ¡ activado ni aprobado para producciÃ³n.**
+> - La implementaciÃ³n actual usa un proveedor **mock/sintÃ©tico** exclusivamente en entorno `Testing`.
+> - La persistencia fÃ­sica con MongoDB sigue **pendiente de validaciÃ³n real**.
 
 ---
 
@@ -51,10 +51,10 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 
 | Category | Severity Levels | Description |
 |----------|-----------------|-------------|
-| **Hate** | 0 (Safe) – 6 (Severe) | Hate speech, extremist symbols |
-| **Sexual** | 0 (Safe) – 4 (Severe) | Nudity, sexual acts, suggestive |
-| **Violence** | 0 (Safe) – 6 (Severe) | Gore, weapons, self-harm |
-| **Self-Harm** | 0 (Safe) – 4 (Severe) | Suicide, cutting, eating disorders |
+| **Hate** | 0 (Safe) â€“ 6 (Severe) | Hate speech, extremist symbols |
+| **Sexual** | 0 (Safe) â€“ 4 (Severe) | Nudity, sexual acts, suggestive |
+| **Violence** | 0 (Safe) â€“ 6 (Severe) | Gore, weapons, self-harm |
+| **Self-Harm** | 0 (Safe) â€“ 4 (Severe) | Suicide, cutting, eating disorders |
 
 ---
 
@@ -63,17 +63,17 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 | Severity | Internal Level | Action | Backend Response |
 |----------|----------------|--------|------------------|
 | 0 (Safe) | **APPROVED** | Auto-approve | `{"status": "APPROVED", ...}` |
-| 1–2 (Low) | **REVIEW** | Flag for human review | `{"status": "REVIEW", ...}` |
-| 3–4 (Medium) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
-| 5–6 (High) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
+| 1â€“2 (Low) | **REVIEW** | Flag for human review | `{"status": "REVIEW", ...}` |
+| 3â€“4 (Medium) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
+| 5â€“6 (High) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
 
 **Policy:** Conservative by default. Only severity 0 = APPROVED.
 
 ---
 
-## 4. API Contract (ML05 ↔ Backend)
+## 4. API Contract (ML05 â†” Backend)
 
-### 4.1 Request (Backend → ML05)
+### 4.1 Request (Backend â†’ ML05)
 
 ```http
 PUT /api/v1/users/me/photo
@@ -83,7 +83,7 @@ Authorization: Bearer <jwt>
 Field: image (file, JPEG/PNG, max 4 MB)
 ```
 
-### 4.2 Response (Backend → Client)
+### 4.2 Response (Backend â†’ Client)
 
 | HTTP | Status | Condition |
 |------|--------|-----------|
@@ -127,8 +127,8 @@ The mock provider approves only the canonical synthetic fixture (`SyntheticImage
 | Scenario | ML05 Behavior | Backend Response |
 |----------|---------------|------------------|
 | Provider approves | Image stored and activated | `200 OK` + `ProfilePhotoMetadata` |
-| Provider rejects (severity ≥ 3) | Image NOT stored | `422` `PHOTO_POLICY_REJECTED` |
-| Provider pending review (severity 1–2) | Image NOT stored | `503` `Profile photos unavailable.` |
+| Provider rejects (severity â‰¥ 3) | Image NOT stored | `422` `PHOTO_POLICY_REJECTED` |
+| Provider pending review (severity 1â€“2) | Image NOT stored | `503` `Profile photos unavailable.` |
 | Provider failure (timeout/exception) | Image NOT stored (fail-closed) | `503` `Profile photos unavailable.` |
 | Invalid image content | Rejected before moderation | `400` / `413` / `415` |
 
@@ -151,10 +151,10 @@ The mock provider approves only the canonical synthetic fixture (`SyntheticImage
 
 | Test Type | Count | Status |
 |-----------|-------|--------|
-| Unit tests (moderation pipeline) | 119 | ✅ Passing |
-| Integration: ProfilePhoto HTTP | 7 | ✅ Passing |
-| Integration: ContentSafetyImage HTTP | 19 | ✅ Passing |
-| Persistence (MongoDB + vectors) | Documented | ⏳ Pending MongoDB instance |
+| Unit tests (moderation pipeline) | 119 | âœ… Passing |
+| Integration: ProfilePhoto HTTP | 7 | âœ… Passing |
+| Integration: ContentSafetyImage HTTP | 19 | âœ… Passing |
+| Persistence (MongoDB + vectors) | Documented | â³ Pending MongoDB instance |
 
 ### Test Vectors (HTTP)
 
@@ -169,11 +169,11 @@ The mock provider approves only the canonical synthetic fixture (`SyntheticImage
 
 ---
 
-## 9. Pending Decisions (D08–D18)
+## 9. Pending Decisions (D08â€“D18)
 
 | ID | Decision | Status |
 |----|----------|--------|
-| **D08** | **ML–Backend contract** | **Propuesto** (partially implemented in code) |
+| **D08** | **MLâ€“Backend contract** | **Propuesto** (partially implemented in code) |
 | **D09** | **Data source/license/PII** | **Propuesto** |
 | **D10** | **Model/features/metrics** | **Propuesto** |
 | **D11/D16** | **Model registry/storage** | **Propuesto** |
@@ -185,11 +185,12 @@ The mock provider approves only the canonical synthetic fixture (`SyntheticImage
 | **D17** | **Backend repo canonical** | **Propuesto** |
 | **D18** | **Governance branch strategy** | **Propuesto** |
 
-### Persistence (MongoDB) — Pending
+### Persistence (MongoDB) â€” Pending
 
 The physical persistence of approved profile photos to MongoDB **has not been validated with a real database instance**. The `Persistence_RejectedAndPendingReview_PreservePreviousPhotoId` test in `ProfilePhotoHttpTests.cs` validates the exit-early path (MongoDB env var not set) but does not exercise the full persistence path against a live `MongoPrivateProfilePhotoStore`.
 
 Required for full validation:
+
 - MongoDB instance at `mongodb://127.0.0.1:27018/?directConnection=true&replicaSet=rs0`
 - Environment variable `RUTITAS_DELETE001_TEST_MONGO` set to the above
 - Azure blob transport (synthetic) for image storage
@@ -204,8 +205,8 @@ Required for full validation:
 | **Staging** | Not deployed |
 | **Production** | **Not deployed**, **not approved** |
 
-**ML05 is EXPERIMENTAL ONLY — DO NOT DEPLOY TO PRODUCTION.** Azure Content Safety is not activated and not approved for production use.
+**ML05 is EXPERIMENTAL ONLY â€” DO NOT DEPLOY TO PRODUCTION.** Azure Content Safety is not activated and not approved for production use.
 
 ---
 
-*Document Status: `implementado (laboratorio)` — Implementation complete in Backend, pending production approval and MongoDB persistence validation.*
+*Document Status: `implementado (laboratorio)` â€” Implementation complete in Backend, pending production approval and MongoDB persistence validation.*
