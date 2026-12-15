@@ -287,5 +287,3 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 ---
 
 *Report generated: 2026-12-14 | Commit: `d99f02f` | Branch: `feature/ml-pipeline-artifact-fix`*
- 
- 

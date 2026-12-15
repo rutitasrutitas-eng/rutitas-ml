@@ -332,5 +332,3 @@ az containerapp update -n ml05-inference -g rg-ml --image <prev-tag>
 ---
 
 *Document Status: `propuesto` — Pending review by ML Lead, Architecture, Security, Product, Legal*
- 
- 
