@@ -1,9 +1,10 @@
 # ML04 Technical Closure Report
 
-**Date:** 2026-12-14
-**Model:** `synthetic-logreg-v1`
-**Status:** Experimental — NOT production-ready
-**Commit:** `d99f02f` (feature/ml-pipeline-artifact-fix)
+**Date:** 2026-12-14  
+**Model:** `synthetic-logreg-v1`  
+**Status:** Experimental — NOT production-ready  
+**Implementation commit:** `d99f02f` (feature/ml-pipeline-artifact-fix)  
+**PR #7 HEAD:** `07cbc788d71f89b97337750c35f97b06ecaaff1c`  
 
 ---
 
@@ -21,6 +22,8 @@ ML04 (`synthetic-logreg-v1`) is an **experimental** logistic regression model fo
 | Log Loss | 0.6967 | 0.6768 | +0.0199 |
 
 **Verdict:** The model does **not** surpass the heuristic baseline. It is worse than predicting the majority class.
+
+**Production status:** `synthetic-logreg-v1` remains **experimental only** and is **not** activated in Release. The production recommender remains `content-rules-v1`.
 
 ---
 
@@ -89,7 +92,15 @@ label ~ Bernoulli(label_prob)
 
 **Critical Issue:** Labels are generated from the **same heuristic** the model tries to learn (circular dependency). The model cannot surpass its teacher.
 
-### Backend Heuristic Weights (Different!)
+### Vectors vs. HTTP Scenarios
+
+The model vectors (`[originCloseness, destinationCloseness, timeCloseness, directionSimilarity, seatCushion]` ∈ [0,1]) are **mathematical feature inputs** used during training and inference. They are **not** HTTP scenarios.
+
+HTTP recommendation scenarios (Backend `POST /api/v1/recommendations/routes`) are a **separate integration layer** that consumes `algorithmVersion` and returns `recommendations` with `tripId`, `score` (0–100), `pickupDistanceKm`, `dropoffDistanceKm`, `departureDifferenceMinutes`, `availableSeats`, `reasons`, and `algorithmVersion`. The ML04 model outputs are **not** directly consumed by this HTTP endpoint in the current implementation.
+
+---
+
+## 4. Backend Heuristic Weights (Different!)
 
 | Feature | Generator | Backend |
 |---------|-----------|---------|
@@ -101,7 +112,7 @@ label ~ Bernoulli(label_prob)
 
 ---
 
-## 4. Evaluation Results
+## 5. Evaluation Results
 
 | Metric | Model | Heuristic | Δ (Model - Heuristic) |
 |--------|-------|-----------|----------------------|
@@ -115,7 +126,7 @@ label ~ Bernoulli(label_prob)
 
 ---
 
-## 5. Artifacts & Verification
+## 6. Artifacts & Verification
 
 ### Generated Artifacts (commit `253fc12`)
 
@@ -138,14 +149,17 @@ label ~ Bernoulli(label_prob)
 |----------|---------|
 | `ML04_EVIDENCE_PACKAGE_synthetic-logreg-v1_2026-12-13.zip` | `9123d782feb52835a7dcb8b84c4592b7000b71c07bbe48d000f174e1d314b7cf` |
 
-### Equivalence Verification
+### Verified Tests & Evidences
 
 | Check | Result |
 |-------|--------|
 | Pipeline ↔ Artifact (max \|diff\|) | 1.11e-16 ✅ |
 | Fingerprint matches historical | ✅ |
 | Test vector `[0.8,0.7,0.6,0.5,0.8]` → Score 64.585 | ✅ |
-| 115 tests pass | ✅ |
+| Unit tests: 115 pass | ✅ |
+| ZIP contents: 9 files, all hashes match | ✅ |
+
+**Only evidence that can be verified from the repository is reported above. No additional claims are made.**
 
 ---
 
@@ -199,6 +213,7 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 | **No lockfile** | ⚠️ | D13 open (uv.lock missing) |
 | **Python 3.13** | ⚠️ | Not validated in Azure (D15) |
 | **CI limited** | ⚠️ | Only docs/syntax; no lint/tests (D12 open) |
+| **ML05 integration** | ⚠️ | Implemented in Backend, experimental only (D08 open) |
 
 ---
 
@@ -224,6 +239,8 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 | **D16** | **Artifact storage** | **Propuesto** |
 | **D17** | **Backend repo canonical** | **Propuesto** |
 | **D18** | **Governance branch strategy** | **Propuesto** |
+
+**D12 Status:** CI controls are **Propuesto** (not accepted). Only docs/syntax validation is active; lint, tests, and behavior evaluation are not yet part of CI.
 
 ---
 
@@ -287,5 +304,3 @@ rutitas-ml-inference -m model.json -b batch.json -o results.json
 ---
 
 *Report generated: 2026-12-14 | Commit: `d99f02f` | Branch: `feature/ml-pipeline-artifact-fix`*
- 
- 
