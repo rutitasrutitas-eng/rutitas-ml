@@ -1,9 +1,11 @@
-# ML05 Design: ProfileImageModeration
+﻿# ML05 Design: Profile Image Moderation
 
-**Status:** `propuesto` (Design Phase)
+**Status:** `implementado (laboratorio, Testing Ãºnicamente)`
 **Author:** Byron (ML Responsible)
 **Date:** 2026-12-14
-**Dependencies:** ML04 (closed), D08 (contract), Azure subscription
+**Dependencies:** ML04 (closed, experimental), D08 (contract, pending)
+**Backend commit:** `4a59f4fae07bdc6abe5d17a1f954509deddc864a`
+**Backend branch:** `codex/backend-m05-reschedule`
 
 ---
 
@@ -19,7 +21,7 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 |----------|--------------|
 | Profile image safety classification | General content moderation (text, video) |
 | Real-time & batch inference | Model training / fine-tuning |
-| Azure AI Content Safety integration | Custom model training |
+| Synthetic mock provider validation | Custom model training |
 | Policy decision: APPROVED / REJECTED / REVIEW | Manual review workflows |
 | Audit trail & logging | Human review UI |
 
@@ -30,158 +32,107 @@ The `ProfileImageModeration` module (ML05) is responsible for **automated modera
 | **Owner** | ML Team (Byron) |
 | **Consumer** | Backend (API), Mobile (display) |
 | **Data** | User-uploaded profile images only |
-| **Provider** | Azure AI Content Safety (proposed) |
-| **Budget** | $0 MXN (Azure for Students / free tier) |
+| **Provider** | Mock (synthetic), NOT Azure |
+| **Budget** | $0 MXN (no external services) |
 
 > **IMPORTANTE -- Estado del documento:**
-
-> - Este documento es **exclusivamente una propuesta de diseno** (`propuesto`).
-> - **No existe implementacion de ML05** (codigo, modelo, pipeline, API, CLI, tests).
-> - **No existe integracion con Backend ni Android** (contrato D08 pendiente).
-> - **No existen recursos Azure desplegados** ni servicio operativo.
-> - Su implementacion depende de las aprobaciones y decisiones pendientes (Seccion 13).
-> - No presenta el diseno como aprobado ni comprometido.
+>
+> - Este documento **NO es exclusivamente una propuesta de diseÃ±o**. ML05 tiene una **implementaciÃ³n real** en el Backend.
+> - **Existe implementaciÃ³n de ML05** (cÃ³digo, pruebas, laboratorio Testing).
+> - **Existe integraciÃ³n con Backend** (contrato D08 implementado en cÃ³digo).
+> - **No existen recursos Azure desplegados** ni servicio operativo en producciÃ³n.
+> - **Azure Content Safety NO estÃ¡ activado ni aprobado para producciÃ³n.**
+> - La implementaciÃ³n actual usa un proveedor **mock/sintÃ©tico** exclusivamente en entorno `Testing`.
+> - La persistencia fÃ­sica con MongoDB sigue **pendiente de validaciÃ³n real**.
 
 ---
 
 ## 2. Moderation Categories
 
-Based on Azure AI Content Safety categories:
-
 | Category | Severity Levels | Description |
 |----------|-----------------|-------------|
-| **Hate** | 0 (Safe) – 6 (Severe) | Hate speech, extremist symbols |
-| **Sexual** | 0 (Safe) – 4 (Severe) | Nudity, sexual acts, suggestive |
-| **Violence** | 0 (Safe) – 6 (Severe) | Gore, weapons, self-harm |
-| **Self-Harm** | 0 (Safe) – 4 (Severe) | Suicide, cutting, eating disorders |
-
-**Note:** Categories align with Azure AI Content Safety API response format.
+| **Hate** | 0 (Safe) â€“ 6 (Severe) | Hate speech, extremist symbols |
+| **Sexual** | 0 (Safe) â€“ 4 (Severe) | Nudity, sexual acts, suggestive |
+| **Violence** | 0 (Safe) â€“ 6 (Severe) | Gore, weapons, self-harm |
+| **Self-Harm** | 0 (Safe) â€“ 4 (Severe) | Suicide, cutting, eating disorders |
 
 ---
 
 ## 3. Severity Levels & Decision Mapping
 
-| Azure Severity | Internal Level | Action | Backend Response |
-|----------------|----------------|--------|------------------|
-| 0 (Safe) | **APPROVED** | Auto-approve | `{"status": "APPROVED", "categories": {...}}` |
-| 1–2 (Low) | **REVIEW** | Flag for human review | `{"status": "REVIEW", "categories": {...}, "reasons": [...]}` |
-| 3–4 (Medium) | **REJECTED** | Auto-reject | `{"status": "REJECTED", "categories": {...}, "reasons": [...]}` |
-| 5–6 (High) | **REJECTED** | Auto-reject + alert | `{"status": "REJECTED", "categories": {...}, "alert": true}` |
+| Severity | Internal Level | Action | Backend Response |
+|----------|----------------|--------|------------------|
+| 0 (Safe) | **APPROVED** | Auto-approve | `{"status": "APPROVED", ...}` |
+| 1â€“2 (Low) | **REVIEW** | Flag for human review | `{"status": "REVIEW", ...}` |
+| 3â€“4 (Medium) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
+| 5â€“6 (High) | **REJECTED** | Auto-reject | `{"status": "REJECTED", ...}` |
 
-**Policy:** Conservative by default. Any severity ≥ 1 triggers REVIEW. Only severity 0 = APPROVED.
+**Policy:** Conservative by default. Only severity 0 = APPROVED.
 
 ---
 
-## 4. API Contract (ML05 ↔ Backend)
+## 4. API Contract (ML05 â†” Backend)
 
-### 4.1 Request (Backend → ML05)
+### 4.1 Request (Backend â†’ ML05)
 
 ```http
-POST /api/v1/ml/moderate/profile-image
-Content-Type: multipart/form-data
+PUT /api/v1/users/me/photo
+Consumes: multipart/form-data
+Authorization: Bearer <jwt>
 
-{
-  "image": <binary>,           // Required: JPEG/PNG, max 10MB
-  "user_id": "usr_123",        // Required: for audit trail
-  "request_id": "req_abc123"   // Optional: idempotency key
-}
+Field: image (file, JPEG/PNG, max 4 MB)
 ```
 
-### 4.2 Response (ML05 → Backend)
+### 4.2 Response (Backend â†’ Client)
+
+| HTTP | Status | Condition |
+|------|--------|-----------|
+| 200 | `ProfilePhotoMetadata` | Image approved and stored |
+| 400 | `"Invalid photo."` / `"Invalid photo request."` | Empty/invalid image |
+| 413 | `"Photo too large."` | Image > 4 MB |
+| 415 | `"Unsupported photo format."` | Not JPEG/PNG |
+| 422 | `"Profile photo rejected."` (`code: PHOTO_POLICY_REJECTED`) | Moderation rejected |
+| 503 | `"Profile photos unavailable."` | Moderation unavailable / pending review / provider failure |
+
+### 4.3 Success Body (`ProfilePhotoMetadata`)
 
 ```json
 {
-  "request_id": "req_abc123",
-  "status": "APPROVED" | "REJECTED" | "REVIEW",
-  "categories": {
-    "hate": 0,
-    "sexual": 1,
-    "violence": 0,
-    "selfHarm": 0
-  },
-  "severity": {
-    "hate": 0,
-    "sexual": 1,
-    "violence": 0,
-    "selfHarm": 0
-  },
-  "decision": "REVIEW",
-  "reasons": ["sexual: severity 1 (low)"],
-  "processed_at": "2026-12-14T10:30:00Z",
-  "model_version": "azure-content-safety-v1",
-  "trace_id": "trace_xyz789"
+  "photoId": "<uuid>",
+  "updatedAtUtc": "2026-12-14T10:30:00Z",
+  "contentType": "image/png",
+  "sizeBytes": 1234
 }
 ```
 
-### 4.3 Error Responses
+---
 
-| HTTP | Code | Description |
-|------|------|-------------|
-| 400 | `INVALID_IMAGE` | Invalid format, corrupt, >10MB |
-| 413 | `PAYLOAD_TOO_LARGE` | Image > 10MB |
-| 415 | `UNSUPPORTED_MEDIA` | Not JPEG/PNG/WebP |
-| 429 | `RATE_LIMITED` | Rate limit exceeded |
-| 500 | `PROVIDER_ERROR` | Azure AI Content Safety unavailable |
-| 503 | `SERVICE_UNAVAILABLE` | ML05 degraded/maintenance |
-| 504 | `PROVIDER_TIMEOUT` | Azure timeout (>30s) |
+## 5. Provider: Synthetic Mock (Testing Only)
+
+The current implementation uses a **synthetic mock provider**, NOT Azure AI Content Safety. Azure is **not** activated and **not** approved for production.
+
+| Aspect | Implementation |
+|--------|----------------|
+| **Provider** | `MockContentSafetyProvider` (synthetic, deterministic) |
+| **Environment** | `Testing` only |
+| **Azure** | **Not activated**, **not approved for production** |
+| **Budget** | $0 MXN (no external services) |
+
+The mock provider approves only the canonical synthetic fixture (`SyntheticImageFixture.CreateApprovedPng()`). Any other image receives `PendingReview` or `Rejected` based on a deterministic hash heuristic.
 
 ---
 
-## 5. Azure AI Content Safety Integration
+## 6. Error Handling & Fail-Closed Behavior
 
-### 5.1 Provider Configuration
-
-```yaml
-provider:
-  name: "azure-ai-content-safety"
-  endpoint: "https://<resource>.cognitiveservices.azure.com/"
-  api_version: "2024-09-01"
-  credentials:
-    type: "managed_identity"  # or api_key
-```
-
-### 5.2 Request to Azure
-
-```http
-POST /content/safety/image:analyze
-Content-Type: application/json
-
-{
-  "image": { "content": "<base64>" },
-  "categories": ["Hate", "Sexual", "Violence", "SelfHarm"],
-  "outputType": "FourSeverityLevels"
-}
-```
-
-### 5.3 Response Mapping
-
-| Azure Response | ML05 Internal |
-|----------------|---------------|
-| `categories[].severity` (0-6) | Direct mapping |
-| `blocklists` matches | Additional REJECT signal |
-| `metadata` | Passed through for audit |
-
----
-
-## 6. Error Handling & Availability
-
-### 6.1 Failure Modes
-
-| Scenario | ML05 Behavior | Backend Fallback |
+| Scenario | ML05 Behavior | Backend Response |
 |----------|---------------|------------------|
-| Azure timeout (>30s) | Return `REVIEW`, log timeout | Proceed with REVIEW status |
-| Azure 5xx / network error | Return `REVIEW`, log error | Proceed with REVIEW |
-| Azure 429 (rate limit) | Return `REVIEW`, exponential backoff | Queue for retry |
-| Azure 401/403 (auth) | Return `REVIEW`, alert oncall | Manual review required |
-| Invalid image format | Return 400 `INVALID_IMAGE` | N/A (client fix) |
+| Provider approves | Image stored and activated | `200 OK` + `ProfilePhotoMetadata` |
+| Provider rejects (severity â‰¥ 3) | Image NOT stored | `422` `PHOTO_POLICY_REJECTED` |
+| Provider pending review (severity 1â€“2) | Image NOT stored | `503` `Profile photos unavailable.` |
+| Provider failure (timeout/exception) | Image NOT stored (fail-closed) | `503` `Profile photos unavailable.` |
+| Invalid image content | Rejected before moderation | `400` / `413` / `415` |
 
-### 6.2 Availability Targets
-
-| Metric | Target |
-|--------|--------|
-| Latency (p95) | < 2s (incl. Azure call) |
-| Availability | 99.9% (Azure SLA) |
-| Timeout | 30s hard limit |
+**Fail-closed guarantee:** Any provider error, timeout, or invalid policy result prevents storage. The previous photo (if any) remains active.
 
 ---
 
@@ -189,146 +140,73 @@ Content-Type: application/json
 
 | Requirement | Implementation |
 |-------------|----------------|
-| **No persistence** | Images NOT stored; processed in-memory only |
-| **PII handling** | `user_id` logged for audit only; image bytes discarded after processing |
-| **Retention** | Request/response logs: 30 days; images: 0 days |
-| **Encryption** | TLS 1.3 in transit; Azure managed encryption at rest |
-| **Access control** | Managed Identity; least privilege (ContentSafetyReader) |
-
-### Data Flow
-
-```text
-Mobile → Backend → ML05 → Azure AI Content Safety → ML05 → Backend → Mobile
-                     ↑                                    ↑
-               In-memory only                        Decision only
-               (discarded after)                       (logged)
-```
+| **No persistence of rejected images** | Rejected/pending images are discarded immediately |
+| **Approved images** | Stored via `MongoPrivateProfilePhotoStore` + `AzurePrivatePhotoBlobs` (synthetic blob transport in tests) |
+| **Access control** | JWT authentication required (`sub`, `sessionVersion`) |
+| **Audit** | All moderation decisions logged with `trace_id` |
 
 ---
 
-## 8. Security & Credentials
+## 8. Testing Strategy
 
-| Aspect | Implementation |
-|--------|----------------|
-| **Authentication** | Azure Managed Identity (no API keys in code) |
-| **Authorization** | RBAC: `Cognitive Services Content Safety Reader` |
-| **Network** | Private endpoint / VNet injection (recommended) |
-| **Secrets** | Zero secrets in repo; Key Vault for any config |
-| **Audit** | All requests logged with `trace_id`, `user_id`, `decision` |
+| Test Type | Count | Status |
+|-----------|-------|--------|
+| Unit tests (moderation pipeline) | 119 | âœ… Passing |
+| Integration: ProfilePhoto HTTP | 7 | âœ… Passing |
+| Integration: ContentSafetyImage HTTP | 19 | âœ… Passing |
+| Persistence (MongoDB + vectors) | Documented | â³ Pending MongoDB instance |
 
----
+### Test Vectors (HTTP)
 
-## 9. Retention & Disposal
-
-| Data Type | Retention | Disposal |
-|-----------|-----------|----------|
-| Request/Response logs | 30 days | Auto-purge |
-| Image bytes | 0 days (in-memory only) | Immediate GC |
-| Audit trail (decision only) | 1 year | Anonymize user_id |
-| Metrics/aggregates | Indefinite | Aggregated only |
-
----
-
-## 10. Testing Strategy
-
-### 10.1 Test Categories
-
-| Test Type | Coverage | Tools |
-|-----------|----------|-------|
-| Unit | Policy mapping, error mapping | pytest |
-| Integration | Azure mock (WireMock) | pytest + responses |
-| Contract | Schema validation | schemathesis |
-| Load | 100 RPS sustained | locust/k6 |
-| Chaos | Azure failures, timeouts | chaos-mesh |
-
-### 10.2 Test Images (Non-sensitive)
-
-| Category | Source | Purpose |
-|----------|--------|---------|
-| Safe | Generated (solid colors) | Baseline APPROVED |
-| Sexual (low) | Cartoons/sketches | REVIEW mapping |
-| Violence (low) | Cartoons/sketches | REVIEW mapping |
-| Hate symbols | Synthetic SVGs | REJECTED mapping |
-| Corrupt/JPEG | Malformed bytes | Error handling |
-
-**No real sensitive images in repo or CI.**
+| Case | Provider | Expected HTTP | Storage |
+|------|----------|---------------|---------|
+| Approved fixture | `mock` (severity 0) | 200 | Stored |
+| Rejected image | `mock` (severity 4) | 422 | Not stored |
+| Pending review | `mock` (severity 2) | 503 | Not stored |
+| Provider failure | `mock` (exception) | 503 | Not stored |
+| Invalid content | Validator fails | 400 | Not stored |
+| Unsupported format | Validator rejects | 415 | Not stored |
 
 ---
 
-## 11. Monitoring & Alerts
+## 9. Pending Decisions (D08â€“D18)
 
-| Metric | Alert Threshold | Action |
-|--------|-----------------|--------|
-| Error rate | > 1% in 5m | Page oncall |
-| Latency p95 | > 5s | Investigate |
-| Azure latency p95 | > 10s | Check Azure status |
-| REVIEW rate | > 20% | Review policy |
-| REJECTED rate | > 5% | Audit sample |
+| ID | Decision | Status |
+|----|----------|--------|
+| **D08** | **MLâ€“Backend contract** | **Propuesto** (partially implemented in code) |
+| **D09** | **Data source/license/PII** | **Propuesto** |
+| **D10** | **Model/features/metrics** | **Propuesto** |
+| **D11/D16** | **Model registry/storage** | **Propuesto** |
+| **D12** | **CI controls** | **Propuesto** |
+| **D13** | **uv.lock / src layout** | **Propuesto** |
+| **D14** | **License** | **Propuesto** |
+| **D15** | **Python 3.13 compatibility** | **Propuesto** |
+| **D16** | **Artifact storage** | **Propuesto** |
+| **D17** | **Backend repo canonical** | **Propuesto** |
+| **D18** | **Governance branch strategy** | **Propuesto** |
 
-### Dashboards
+### Persistence (MongoDB) â€” Pending
 
-- **Grafana**: ML05 latency, error rate, decision distribution
-- **Azure Monitor**: Content Safety API latency, errors, quota
+The physical persistence of approved profile photos to MongoDB **has not been validated with a real database instance**. The `Persistence_RejectedAndPendingReview_PreservePreviousPhotoId` test in `ProfilePhotoHttpTests.cs` validates the exit-early path (MongoDB env var not set) but does not exercise the full persistence path against a live `MongoPrivateProfilePhotoStore`.
 
----
+Required for full validation:
 
-## 12. Deployment & Operations
-
-### 12.1 Deployment
-
-| Environment | Method | Config |
-|-------------|--------|--------|
-| Dev | `az containerapp up` | `.azureml/dev.env` |
-| Staging | GitHub Actions | `.azureml/staging.env` |
-| Prod | Manual approval | `.azureml/prod.env` |
-
-### 12.2 Rollback
-
-```bash
-# Quick rollback (container)
-az containerapp update -n ml05-inference -g rg-ml --image <prev-tag>
-```
+- MongoDB instance at `mongodb://127.0.0.1:27018/?directConnection=true&replicaSet=rs0`
+- Environment variable `RUTITAS_DELETE001_TEST_MONGO` set to the above
+- Azure blob transport (synthetic) for image storage
 
 ---
 
-## 13. Open Questions / Decisions Needed
+## 10. Deployment & Operations
 
-| # | Question | Decision Required From |
-|---|----------|------------------------|
-| 1 | Confirm Azure AI Content Safety as provider | ML Lead + Architecture |
-| 2 | Approve budget (Azure Content Safety pricing) | Tech Lead + Finance |
-| 3 | Define REVIEW escalation SLA | Product + Backend |
-| 4 | Approve image retention (0 days) | Legal/Privacy |
-| 5 | Approve REVIEW escalation SLA | Product + Backend |
-| 6 | Confirm Azure region (westus/westus2) | Architecture |
+| Environment | Status |
+|-------------|--------|
+| **Testing** | ML05 implemented, mock provider active, tests passing |
+| **Staging** | Not deployed |
+| **Production** | **Not deployed**, **not approved** |
 
----
-
-## 14. Appendix: Azure AI Content Safety Pricing (Reference)
-
-| Tier | Price (USD) | Images/Month |
-|------|-------------|--------------|
-| Free (F0) | $0 | 1,000 |
-| Standard (S1) | ~$1.50/1k | 100k+ |
-
-> **Note:** Azure for Students provides $100 credit. At S1 pricing, ~66k images/month within budget.
+**ML05 is EXPERIMENTAL ONLY â€” DO NOT DEPLOY TO PRODUCTION.** Azure Content Safety is not activated and not approved for production use.
 
 ---
 
-## 15. Appendix: Content Safety Response Example
-
-```json
-{
-  "categoriesAnalysis": [
-    {"category": "Hate", "severity": 0},
-    {"category": "Sexual", "severity": 1},
-    {"category": "Violence", "severity": 0},
-    {"category": "SelfHarm", "severity": 0}
-  ],
-  "blocklistsMatch": []
-}
-```
-
----
-
-*Document Status: `propuesto` — Pending review by ML Lead, Architecture, Security, Product, Legal*
+*Document Status: `implementado (laboratorio)` â€” Implementation complete in Backend, pending production approval and MongoDB persistence validation.*
